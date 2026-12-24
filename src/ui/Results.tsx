@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import type { EvaluationResult, LibraryNote, ProgramRules } from '../engine/types';
+import { shortProgramLabel } from '../charts/derive';
 import { programKeyLimits } from './displayLimits';
 
 interface Props {
@@ -72,7 +73,11 @@ export function Results({ evaluation, notes, programs }: Props) {
                 <header>
                   <div>
                     <p className="investor">{result.investor}</p>
-                    <h3>{result.programName}</h3>
+                    <h3>
+                      {program
+                        ? shortProgramLabel(program)
+                        : result.programName}
+                    </h3>
                   </div>
                   <span className={`pill ${result.status}`}>
                     {result.status === 'eligible' ? 'Eligible' : 'Not eligible'}

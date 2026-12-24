@@ -117,6 +117,19 @@ export function bucketForRule(rule: string): FailureBucket {
   return RULE_BUCKETS[rule] ?? 'Other';
 }
 
+export function shortInvestorName(investor: string): string {
+  if (investor.startsWith('Aspire')) return 'Aspire';
+  if (investor.startsWith('Foundation')) return 'FMC';
+  if (investor.includes('MCAN')) return 'MCAN';
+  return investor;
+}
+
+export function shortProgramLabel(program: Pick<ProgramRules, 'investor' | 'name'>): string {
+  const prefix = shortInvestorName(program.investor);
+  if (program.name.startsWith(prefix) || program.name.startsWith('FMC')) return program.name;
+  return `${prefix} ${program.name}`;
+}
+
 export function eligibilityDonut(evaluation: EvaluationResult): EligibilitySlice[] {
   const eligible = evaluation.results.filter((result) => result.status === 'eligible').length;
   return [
@@ -162,7 +175,7 @@ export function programLtvBars(
     const scenarioLtv = scenarioRatio(scenario, program);
     return {
       programId: program.id,
-      label: program.name,
+      label: shortProgramLabel(program),
       maxLtv,
       scenarioLtv,
       headroom: maxLtv != null && maxLtv + 0.001 >= scenarioLtv,
@@ -200,7 +213,7 @@ export function ficoLtvSeries(
       const maxLtv = programMaxAllowedLtv(program, probe);
       if (maxLtv == null) continue;
       if (best.maxLtv == null || maxLtv > best.maxLtv) {
-        best = { fico, maxLtv, programName: program.name };
+        best = { fico, maxLtv, programName: shortProgramLabel(program) };
       }
     }
     points.push(best);

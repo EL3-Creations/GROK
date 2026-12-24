@@ -13,6 +13,7 @@ import {
   paymentTotal,
   programLtvBars,
   programMaxAllowedLtv,
+  shortProgramLabel,
 } from './derive';
 
 const rules = loadSampleRules();
@@ -95,6 +96,19 @@ describe('chart derivation', () => {
       (bar) => bar.programId === 'aspire-expanded-full-doc',
     );
     expect(short?.headroom).toBe(false);
+  });
+
+  it('labels programs with a short investor prefix and marks missing grids as n/a', () => {
+    const bars = programLtvBars(rules.programs, scenario());
+    expect(bars.find((bar) => bar.programId === 'aspire-dscr')?.label).toBe('Aspire DSCR');
+    expect(bars.find((bar) => bar.programId === 'mcan-prime')?.label).toBe('MCAN Prime');
+    expect(bars.find((bar) => bar.programId === 'mcan-investor-dscr')?.label).toBe(
+      'MCAN Investor DSCR',
+    );
+    expect(bars.find((bar) => bar.programId === 'aspire-dscr')?.maxLtv).toBeNull();
+    expect(
+      shortProgramLabel({ investor: 'Aspire (Redwood Trust)', name: 'Expanded Full Doc' }),
+    ).toBe('Aspire Expanded Full Doc');
   });
 
   it('builds a FICO what-if series by re-running the engine', () => {

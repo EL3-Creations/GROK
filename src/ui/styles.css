@@ -168,6 +168,25 @@ button, input, select { font: inherit; }
 .chart-card { min-width: 0; }
 .chart-empty { padding: var(--space-8) 0; }
 .donut-wrap { position: relative; }
+.donut-wrap.compact { height: 168px; }
+.chart-legend {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-4);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+.chart-legend li { display: flex; align-items: center; gap: var(--space-2); }
+.swatch {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: var(--radius-pill);
+}
+.swatch.pass { background: var(--pass); }
+.swatch.fail { background: var(--fail); }
 .donut-center {
   position: absolute;
   inset: 0;

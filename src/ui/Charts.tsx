@@ -6,6 +6,7 @@ import {
   BarChart,
   CartesianGrid,
   Cell,
+  LabelList,
   Pie,
   PieChart,
   ReferenceLine,
@@ -123,10 +124,11 @@ export function EligibilityDonut({
   const palette = usePalette();
   const total = slices?.reduce((sum, slice) => sum + slice.value, 0) ?? 0;
   const eligible = slices?.find((slice) => slice.name === 'Eligible')?.value ?? 0;
+  const notEligible = slices?.find((slice) => slice.name === 'Not eligible')?.value ?? 0;
   return (
     <ChartCard title="Eligibility mix" subtitle="Eligible vs not eligible programs" empty={empty}>
-      <div className="donut-wrap">
-        <ResponsiveContainer width="100%" height={220}>
+      <div className="donut-wrap compact">
+        <ResponsiveContainer width="100%" height={168}>
           <PieChart>
             <Pie
               data={slices ?? []}
@@ -147,6 +149,16 @@ export function EligibilityDonut({
           <span>of {total}</span>
         </div>
       </div>
+      <ul className="chart-legend">
+        <li>
+          <span className="swatch pass" />
+          Eligible {eligible}
+        </li>
+        <li>
+          <span className="swatch fail" />
+          Not eligible {notEligible}
+        </li>
+      </ul>
     </ChartCard>
   );
 }
@@ -163,27 +175,31 @@ export function ProgramLtvChart({
   const palette = usePalette();
   const data = (bars ?? []).map((bar) => ({
     ...bar,
-    maxLtv: bar.maxLtv ?? 0,
+    chartValue: bar.maxLtv ?? 8,
+    valueLabel: bar.maxLtv == null ? 'n/a' : `${bar.maxLtv}%`,
   }));
   const scenarioLtv = bars?.[0]?.scenarioLtv ?? 0;
   return (
     <ChartCard
       title="Max LTV by program"
-      subtitle="Green bars have headroom versus the scenario LTV. Click a bar to open that program."
+      subtitle="Green bars meet the scenario LTV. Red bars are short. Gray stubs are n/a for this scenario."
       empty={empty}
     >
       <ResponsiveContainer width="100%" height={Math.max(320, data.length * 34)}>
-        <BarChart data={data} layout="vertical" margin={{ left: 16, right: 16 }}>
+        <BarChart data={data} layout="vertical" margin={{ left: 8, right: 42 }}>
           <CartesianGrid stroke={palette.grid} horizontal={false} />
           <XAxis type="number" domain={[0, 100]} stroke={palette.muted} />
-          <YAxis type="category" dataKey="label" width={168} stroke={palette.muted} tick={{ fontSize: 11 }} />
+          <YAxis type="category" dataKey="label" width={188} stroke={palette.muted} tick={{ fontSize: 11 }} />
           <Tooltip
             contentStyle={tooltipStyle(palette)}
-            formatter={(value) => [`${value}%`, 'Max LTV']}
+            formatter={(_value, _name, item) => {
+              const row = item?.payload as { maxLtv?: number | null } | undefined;
+              return [row?.maxLtv == null ? 'n/a' : `${row.maxLtv}%`, 'Max LTV'];
+            }}
           />
           <ReferenceLine x={scenarioLtv} stroke={palette.accent} strokeDasharray="4 4" />
           <Bar
-            dataKey="maxLtv"
+            dataKey="chartValue"
             radius={[0, 6, 6, 0]}
             cursor="pointer"
             onClick={(entry) => {
@@ -192,8 +208,12 @@ export function ProgramLtvChart({
             }}
           >
             {data.map((bar) => (
-              <Cell key={bar.programId} fill={bar.headroom ? palette.pass : palette.fail} />
+              <Cell
+                key={bar.programId}
+                fill={bar.maxLtv == null ? palette.muted : bar.headroom ? palette.pass : palette.fail}
+              />
             ))}
+            <LabelList dataKey="valueLabel" position="right" fill={palette.text} fontSize={11} />
           </Bar>
         </BarChart>
       </ResponsiveContainer>
@@ -211,13 +231,13 @@ export function FailureReasonChart({
   const palette = usePalette();
   return (
     <ChartCard title="Failure reasons" subtitle="Failed rules across programs, grouped by type" empty={empty}>
-      <ResponsiveContainer width="100%" height={280}>
-        <BarChart data={counts ?? []} margin={{ bottom: 12 }}>
-          <CartesianGrid stroke={palette.grid} vertical={false} />
-          <XAxis dataKey="bucket" stroke={palette.muted} tick={{ fontSize: 10 }} interval={0} angle={-28} height={72} />
-          <YAxis allowDecimals={false} stroke={palette.muted} />
+      <ResponsiveContainer width="100%" height={300}>
+        <BarChart data={counts ?? []} layout="vertical" margin={{ left: 8, right: 16 }}>
+          <CartesianGrid stroke={palette.grid} horizontal={false} />
+          <XAxis type="number" allowDecimals={false} stroke={palette.muted} />
+          <YAxis type="category" dataKey="bucket" width={108} stroke={palette.muted} tick={{ fontSize: 12 }} />
           <Tooltip contentStyle={tooltipStyle(palette)} />
-          <Bar dataKey="count" fill={palette.accent} radius={[6, 6, 0, 0]} />
+          <Bar dataKey="count" fill={palette.accent} radius={[0, 6, 6, 0]} />
         </BarChart>
       </ResponsiveContainer>
     </ChartCard>
