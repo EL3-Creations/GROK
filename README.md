@@ -52,6 +52,7 @@ Program rules live in `data/sample-program-rules.json` and follow `schema/progra
 
 - `src/engine/` — pure TypeScript rule engine, calculators, and unit tests
 - `src/ui/` — React form, calculators, and results
+- `src/ui/theme.css` — color, font, radius, and shadow tokens. Dark is the default; light overrides live in the same file.
 - `data/sample-program-rules.json` — sample rules
 - `schema/program-rules.schema.json` — JSON Schema for the rules file
 
