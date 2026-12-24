@@ -1,5 +1,6 @@
 import type { ChangeEvent } from 'react';
 import type {
+  BorrowerResidency,
   DocType,
   LoanPurpose,
   MortgageLates,
@@ -80,6 +81,20 @@ export function ScenarioForm({ scenario, onChange, onSubmit }: Props) {
             <option value="five_eight_unit">5-8 unit</option>
             <option value="manufactured">Manufactured</option>
             <option value="coop">Co-op</option>
+          </select>
+        </label>
+        <label>
+          Borrower residency
+          <select
+            value={scenario.borrowerResidency}
+            onChange={(event) =>
+              onChange('borrowerResidency', event.target.value as BorrowerResidency)
+            }
+          >
+            <option value="us_citizen">US citizen</option>
+            <option value="permanent_resident">Permanent resident</option>
+            <option value="non_permanent_resident">Non-permanent resident</option>
+            <option value="foreign_national">Foreign national</option>
           </select>
         </label>
         <label>

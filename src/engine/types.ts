@@ -36,6 +36,11 @@ export type CreditEventKind =
 export type ProgramCategory = 'income' | 'dscr' | 'closed_end_second';
 export type LienPosition = 1 | 2;
 export type PropertyGroup = '1_unit' | '1_4' | '2_4' | '5_8';
+export type BorrowerResidency =
+  | 'us_citizen'
+  | 'permanent_resident'
+  | 'non_permanent_resident'
+  | 'foreign_national';
 
 export interface Citation {
   investor: string;
@@ -67,6 +72,7 @@ export interface Scenario {
   firstTimeInvestor: boolean;
   shortTermRental: boolean;
   lienPosition: LienPosition;
+  borrowerResidency: BorrowerResidency;
 }
 
 export interface PurposeLtv {
@@ -102,6 +108,8 @@ export interface ReserveWhen {
   purposes?: LoanPurpose[];
   docTypes?: DocType[];
   firstTimeInvestor?: boolean;
+  propertyGroups?: Array<'1_unit' | '2_4' | '5_8'>;
+  borrowerResidencies?: BorrowerResidency[];
 }
 
 export interface ReserveRule {
@@ -192,6 +200,19 @@ export interface FlagPolicy {
   shortTermRentalLtvReductionPct?: number;
   shortTermRentalMinFico?: number;
   shortTermRentalMinDscr?: number;
+  shortTermRentalMaxUnits?: number;
+}
+
+export interface BorrowerOverlay {
+  residency: BorrowerResidency;
+  minFico?: number;
+  minDscr?: number;
+  minReservesMonths?: number;
+  maxLtvPurchase?: number;
+  maxLtvRefinance?: number;
+  maxLtvCashOut?: number;
+  propertyGroups?: Array<'1_unit' | '2_4' | '5_8'>;
+  citation: Citation;
 }
 
 export interface ProgramRules {
@@ -225,6 +246,7 @@ export interface ProgramRules {
   occupancyOverlays?: OccupancyOverlay[];
   stateOverlays?: StateOverlay[];
   flags?: FlagPolicy;
+  borrowerOverlays?: BorrowerOverlay[];
   subordinateFinancingAllowed?: boolean;
 }
 

@@ -29,6 +29,7 @@ function scenario(overrides: Partial<Scenario> = {}): Scenario {
     firstTimeInvestor: false,
     shortTermRental: false,
     lienPosition: 1,
+    borrowerResidency: 'us_citizen',
     ...overrides,
   };
 }
@@ -155,19 +156,99 @@ describe('Aspire DSCR', () => {
     expect(messages(result)).toContain('Min DSCR is 0.75; scenario is 0.70');
   });
 
-  it('fails cash-out at 680 FICO because that cell is n/a', () => {
+  it('passes cash-out at 680 FICO and 75% LTV on the corrected grid', () => {
     const result = resultFor(
       'aspire-dscr',
       scenario({
         ...dscrBase,
         loanPurpose: 'cash_out_refi',
         fico: 680,
-        ltv: 65,
-        cltv: 65,
+        ltv: 75,
+        cltv: 75,
+      }),
+    );
+    expect(result.status).toBe('eligible');
+  });
+
+  it('passes a $2.8M 700 FICO purchase at 75% LTV', () => {
+    const result = resultFor(
+      'aspire-dscr',
+      scenario({
+        ...dscrBase,
+        fico: 700,
+        loanAmount: 2800000,
+        ltv: 75,
+        cltv: 75,
+        reservesMonths: 9,
+      }),
+    );
+    expect(result.status).toBe('eligible');
+  });
+
+  it('fails a $2.8M 680 FICO purchase because that cell is n/a', () => {
+    const result = resultFor(
+      'aspire-dscr',
+      scenario({
+        ...dscrBase,
+        fico: 680,
+        loanAmount: 2800000,
+        ltv: 70,
+        cltv: 70,
+        reservesMonths: 9,
       }),
     );
     expect(result.status).toBe('not_eligible');
-    expect(messages(result)).toMatch(/cash-out refinance investment at 680 FICO is n\/a/);
+    expect(messages(result)).toMatch(/purchase investment at 680 FICO is n\/a/);
+  });
+
+  it('passes a DSCR 0.80 $2M purchase at 60% LTV for 720 FICO', () => {
+    const result = resultFor(
+      'aspire-dscr',
+      scenario({
+        ...dscrBase,
+        fico: 720,
+        dscr: 0.8,
+        loanAmount: 2000000,
+        ltv: 60,
+        cltv: 60,
+        reservesMonths: 6,
+      }),
+    );
+    expect(result.status).toBe('eligible');
+  });
+
+  it('fails a DSCR 0.80 $2M purchase above the 60% cell', () => {
+    const result = resultFor(
+      'aspire-dscr',
+      scenario({
+        ...dscrBase,
+        fico: 720,
+        dscr: 0.8,
+        loanAmount: 2000000,
+        ltv: 61,
+        cltv: 61,
+        reservesMonths: 6,
+      }),
+    );
+    expect(result.status).toBe('not_eligible');
+    expect(messages(result)).toContain(
+      'Max LTV for purchase investment at 720 FICO is 60%; scenario is 61%',
+    );
+  });
+
+  it('fails a foreign-national purchase above the 65% CLTV cap', () => {
+    const result = resultFor(
+      'aspire-dscr',
+      scenario({
+        ...dscrBase,
+        borrowerResidency: 'foreign_national',
+        ltv: 70,
+        cltv: 70,
+        reservesMonths: 9,
+      }),
+    );
+    expect(result.status).toBe('not_eligible');
+    expect(messages(result)).toMatch(/foreign national cap 65%/);
   });
 
   it('fails a primary-residence scenario', () => {

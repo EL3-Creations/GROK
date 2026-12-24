@@ -23,6 +23,7 @@ export const DEFAULT_SCENARIO: Scenario = {
   firstTimeInvestor: false,
   shortTermRental: false,
   lienPosition: 1,
+  borrowerResidency: 'us_citizen',
 };
 
 export const PRESETS: { id: string; label: string; scenario: Scenario }[] = [

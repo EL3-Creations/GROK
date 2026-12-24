@@ -1,4 +1,5 @@
 import type {
+  BorrowerResidency,
   CreditEventKind,
   DocType,
   LoanPurpose,
@@ -51,6 +52,13 @@ export const LATE_LABELS: Record<MortgageLates, string> = {
   '1x60x12': '1x60x12',
   '1x90x12': '1x90x12',
   worse: 'worse than 1x90x12',
+};
+
+export const RESIDENCY_LABELS: Record<BorrowerResidency, string> = {
+  us_citizen: 'US citizen',
+  permanent_resident: 'permanent resident',
+  non_permanent_resident: 'non-permanent resident',
+  foreign_national: 'foreign national',
 };
 
 export const EVENT_LABELS: Record<CreditEventKind, string> = {

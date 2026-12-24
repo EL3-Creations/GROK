@@ -3,10 +3,12 @@ import {
   EVENT_LABELS,
   LATE_LABELS,
   OCCUPANCY_LABELS,
+  RESIDENCY_LABELS,
   PROPERTY_LABELS,
   PURPOSE_LABELS,
   formatMoney,
   formatPct,
+  propertyGroupFor,
   rowMatchesPropertyGroup,
   unitCount,
 } from './labels';
@@ -112,6 +114,15 @@ function reserveMatches(rule: ReserveRule, scenario: Scenario): boolean {
   if (when.purposes && !when.purposes.includes(scenario.loanPurpose)) return false;
   if (when.docTypes && !when.docTypes.includes(scenario.docType)) return false;
   if (when.firstTimeInvestor != null && scenario.firstTimeInvestor !== when.firstTimeInvestor) {
+    return false;
+  }
+  if (when.propertyGroups && !when.propertyGroups.includes(propertyGroupFor(scenario.propertyType))) {
+    return false;
+  }
+  if (
+    when.borrowerResidencies &&
+    !when.borrowerResidencies.includes(scenario.borrowerResidency)
+  ) {
     return false;
   }
   return true;
@@ -446,6 +457,70 @@ export function evaluateProgram(program: ProgramRules, scenario: Scenario): Prog
         ),
       );
     }
+    if (
+      scenario.shortTermRental &&
+      program.flags.shortTermRentalMaxUnits != null &&
+      units.max > program.flags.shortTermRentalMaxUnits
+    ) {
+      failures.push(
+        fail(
+          'short_term_rental_units',
+          `Short-term rentals are limited to ${program.flags.shortTermRentalMaxUnits}-unit properties; scenario is ${PROPERTY_LABELS[scenario.propertyType]}`,
+          program.flags.citation,
+        ),
+      );
+    }
+  }
+
+  const borrowerOverlay = program.borrowerOverlays?.find(
+    (overlay) => overlay.residency === scenario.borrowerResidency,
+  );
+  if (borrowerOverlay) {
+    if (borrowerOverlay.minFico != null && scenario.fico < borrowerOverlay.minFico) {
+      failures.push(
+        fail(
+          'borrower_fico',
+          `${RESIDENCY_LABELS[scenario.borrowerResidency]} min FICO is ${borrowerOverlay.minFico}; scenario is ${scenario.fico}`,
+          borrowerOverlay.citation,
+        ),
+      );
+    }
+    if (
+      borrowerOverlay.minDscr != null &&
+      (scenario.dscr == null || scenario.dscr < borrowerOverlay.minDscr)
+    ) {
+      failures.push(
+        fail(
+          'borrower_dscr',
+          `${RESIDENCY_LABELS[scenario.borrowerResidency]} min DSCR is ${borrowerOverlay.minDscr.toFixed(2)}; scenario is ${scenario.dscr == null ? 'missing' : scenario.dscr.toFixed(2)}`,
+          borrowerOverlay.citation,
+        ),
+      );
+    }
+    if (
+      borrowerOverlay.propertyGroups &&
+      !borrowerOverlay.propertyGroups.includes(propertyGroupFor(scenario.propertyType))
+    ) {
+      failures.push(
+        fail(
+          'borrower_property',
+          `${RESIDENCY_LABELS[scenario.borrowerResidency]} is limited to ${borrowerOverlay.propertyGroups.join(', ')} properties; scenario is ${PROPERTY_LABELS[scenario.propertyType]}`,
+          borrowerOverlay.citation,
+        ),
+      );
+    }
+    if (
+      borrowerOverlay.minReservesMonths != null &&
+      scenario.reservesMonths < borrowerOverlay.minReservesMonths
+    ) {
+      failures.push(
+        fail(
+          'borrower_reserves',
+          `${RESIDENCY_LABELS[scenario.borrowerResidency]} min reserves are ${borrowerOverlay.minReservesMonths} months; scenario has ${scenario.reservesMonths} months`,
+          borrowerOverlay.citation,
+        ),
+      );
+    }
   }
 
   for (const overlay of program.docTypeOverlays ?? []) {
@@ -601,6 +676,21 @@ export function evaluateProgram(program: ProgramRules, scenario: Scenario): Prog
         if (stateCap != null && maxLtv > stateCap) {
           maxLtv = stateCap;
           reductions.push(`${state} overlay max LTV ${formatPct(stateCap)}`);
+        }
+      }
+
+      if (borrowerOverlay) {
+        const residencyCap =
+          scenario.loanPurpose === 'cash_out_refi'
+            ? borrowerOverlay.maxLtvCashOut
+            : scenario.loanPurpose === 'purchase'
+              ? borrowerOverlay.maxLtvPurchase
+              : borrowerOverlay.maxLtvRefinance;
+        if (residencyCap != null && maxLtv > residencyCap) {
+          maxLtv = residencyCap;
+          reductions.push(
+            `${RESIDENCY_LABELS[scenario.borrowerResidency]} cap ${formatPct(residencyCap)}`,
+          );
         }
       }
 

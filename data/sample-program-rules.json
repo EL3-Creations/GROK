@@ -1478,7 +1478,7 @@
               "investment": {
                 "purchase": 80,
                 "rate_term_refi": 80,
-                "cash_out_refi": 70
+                "cash_out_refi": 75
               }
             }
           },
@@ -1491,7 +1491,7 @@
               "investment": {
                 "purchase": 75,
                 "rate_term_refi": 75,
-                "cash_out_refi": null
+                "cash_out_refi": 75
               }
             }
           },
@@ -1504,7 +1504,7 @@
               "investment": {
                 "purchase": 75,
                 "rate_term_refi": 75,
-                "cash_out_refi": null
+                "cash_out_refi": 75
               }
             }
           },
@@ -1517,7 +1517,7 @@
               "investment": {
                 "purchase": 70,
                 "rate_term_refi": 70,
-                "cash_out_refi": null
+                "cash_out_refi": 70
               }
             }
           },
@@ -1530,7 +1530,7 @@
               "investment": {
                 "purchase": 80,
                 "rate_term_refi": 80,
-                "cash_out_refi": 60
+                "cash_out_refi": 75
               }
             }
           },
@@ -1543,7 +1543,7 @@
               "investment": {
                 "purchase": 80,
                 "rate_term_refi": 80,
-                "cash_out_refi": null
+                "cash_out_refi": 75
               }
             }
           },
@@ -1556,7 +1556,7 @@
               "investment": {
                 "purchase": 75,
                 "rate_term_refi": 75,
-                "cash_out_refi": null
+                "cash_out_refi": 75
               }
             }
           },
@@ -1569,7 +1569,7 @@
               "investment": {
                 "purchase": 75,
                 "rate_term_refi": 75,
-                "cash_out_refi": null
+                "cash_out_refi": 75
               }
             }
           },
@@ -1582,6 +1582,71 @@
               "investment": {
                 "purchase": 70,
                 "rate_term_refi": 70,
+                "cash_out_refi": 70
+              }
+            }
+          },
+          {
+            "minFico": 720,
+            "maxLoanAmount": 3000000,
+            "minDscr": 1,
+            "propertyGroup": "1_4",
+            "maxLtv": {
+              "investment": {
+                "purchase": 75,
+                "rate_term_refi": 75,
+                "cash_out_refi": 75
+              }
+            }
+          },
+          {
+            "minFico": 700,
+            "maxLoanAmount": 3000000,
+            "minDscr": 1,
+            "propertyGroup": "1_4",
+            "maxLtv": {
+              "investment": {
+                "purchase": 75,
+                "rate_term_refi": 75,
+                "cash_out_refi": 75
+              }
+            }
+          },
+          {
+            "minFico": 680,
+            "maxLoanAmount": 3000000,
+            "minDscr": 1,
+            "propertyGroup": "1_4",
+            "maxLtv": {
+              "investment": {
+                "purchase": null,
+                "rate_term_refi": null,
+                "cash_out_refi": null
+              }
+            }
+          },
+          {
+            "minFico": 660,
+            "maxLoanAmount": 3000000,
+            "minDscr": 1,
+            "propertyGroup": "1_4",
+            "maxLtv": {
+              "investment": {
+                "purchase": null,
+                "rate_term_refi": null,
+                "cash_out_refi": null
+              }
+            }
+          },
+          {
+            "minFico": 640,
+            "maxLoanAmount": 3000000,
+            "minDscr": 1,
+            "propertyGroup": "1_4",
+            "maxLtv": {
+              "investment": {
+                "purchase": null,
+                "rate_term_refi": null,
                 "cash_out_refi": null
               }
             }
@@ -1597,7 +1662,204 @@
                 "rate_term_refi": 75,
                 "cash_out_refi": null
               }
-            }
+            },
+            "maxDscr": 0.999
+          },
+          {
+            "minFico": 700,
+            "maxLoanAmount": 1500000,
+            "minDscr": 0.75,
+            "propertyGroup": "1_4",
+            "maxLtv": {
+              "investment": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": null
+              }
+            },
+            "maxDscr": 0.999
+          },
+          {
+            "minFico": 680,
+            "maxLoanAmount": 1500000,
+            "minDscr": 0.75,
+            "propertyGroup": "1_4",
+            "maxLtv": {
+              "investment": {
+                "purchase": null,
+                "rate_term_refi": null,
+                "cash_out_refi": null
+              }
+            },
+            "maxDscr": 0.999
+          },
+          {
+            "minFico": 660,
+            "maxLoanAmount": 1500000,
+            "minDscr": 0.75,
+            "propertyGroup": "1_4",
+            "maxLtv": {
+              "investment": {
+                "purchase": null,
+                "rate_term_refi": null,
+                "cash_out_refi": null
+              }
+            },
+            "maxDscr": 0.999
+          },
+          {
+            "minFico": 640,
+            "maxLoanAmount": 1500000,
+            "minDscr": 0.75,
+            "propertyGroup": "1_4",
+            "maxLtv": {
+              "investment": {
+                "purchase": null,
+                "rate_term_refi": null,
+                "cash_out_refi": null
+              }
+            },
+            "maxDscr": 0.999
+          },
+          {
+            "minFico": 720,
+            "maxLoanAmount": 2500000,
+            "minDscr": 0.75,
+            "propertyGroup": "1_4",
+            "maxLtv": {
+              "investment": {
+                "purchase": 60,
+                "rate_term_refi": 60,
+                "cash_out_refi": null
+              }
+            },
+            "maxDscr": 0.999
+          },
+          {
+            "minFico": 700,
+            "maxLoanAmount": 2500000,
+            "minDscr": 0.75,
+            "propertyGroup": "1_4",
+            "maxLtv": {
+              "investment": {
+                "purchase": null,
+                "rate_term_refi": null,
+                "cash_out_refi": null
+              }
+            },
+            "maxDscr": 0.999
+          },
+          {
+            "minFico": 680,
+            "maxLoanAmount": 2500000,
+            "minDscr": 0.75,
+            "propertyGroup": "1_4",
+            "maxLtv": {
+              "investment": {
+                "purchase": null,
+                "rate_term_refi": null,
+                "cash_out_refi": null
+              }
+            },
+            "maxDscr": 0.999
+          },
+          {
+            "minFico": 660,
+            "maxLoanAmount": 2500000,
+            "minDscr": 0.75,
+            "propertyGroup": "1_4",
+            "maxLtv": {
+              "investment": {
+                "purchase": null,
+                "rate_term_refi": null,
+                "cash_out_refi": null
+              }
+            },
+            "maxDscr": 0.999
+          },
+          {
+            "minFico": 640,
+            "maxLoanAmount": 2500000,
+            "minDscr": 0.75,
+            "propertyGroup": "1_4",
+            "maxLtv": {
+              "investment": {
+                "purchase": null,
+                "rate_term_refi": null,
+                "cash_out_refi": null
+              }
+            },
+            "maxDscr": 0.999
+          },
+          {
+            "minFico": 720,
+            "maxLoanAmount": 3000000,
+            "minDscr": 0.75,
+            "propertyGroup": "1_4",
+            "maxLtv": {
+              "investment": {
+                "purchase": 60,
+                "rate_term_refi": 60,
+                "cash_out_refi": null
+              }
+            },
+            "maxDscr": 0.999
+          },
+          {
+            "minFico": 700,
+            "maxLoanAmount": 3000000,
+            "minDscr": 0.75,
+            "propertyGroup": "1_4",
+            "maxLtv": {
+              "investment": {
+                "purchase": null,
+                "rate_term_refi": null,
+                "cash_out_refi": null
+              }
+            },
+            "maxDscr": 0.999
+          },
+          {
+            "minFico": 680,
+            "maxLoanAmount": 3000000,
+            "minDscr": 0.75,
+            "propertyGroup": "1_4",
+            "maxLtv": {
+              "investment": {
+                "purchase": null,
+                "rate_term_refi": null,
+                "cash_out_refi": null
+              }
+            },
+            "maxDscr": 0.999
+          },
+          {
+            "minFico": 660,
+            "maxLoanAmount": 3000000,
+            "minDscr": 0.75,
+            "propertyGroup": "1_4",
+            "maxLtv": {
+              "investment": {
+                "purchase": null,
+                "rate_term_refi": null,
+                "cash_out_refi": null
+              }
+            },
+            "maxDscr": 0.999
+          },
+          {
+            "minFico": 640,
+            "maxLoanAmount": 3000000,
+            "minDscr": 0.75,
+            "propertyGroup": "1_4",
+            "maxLtv": {
+              "investment": {
+                "purchase": null,
+                "rate_term_refi": null,
+                "cash_out_refi": null
+              }
+            },
+            "maxDscr": 0.999
           },
           {
             "minFico": 700,
@@ -1635,6 +1897,31 @@
           "page": "1"
         },
         "rules": [
+          {
+            "months": 9,
+            "when": {
+              "borrowerResidencies": [
+                "foreign_national"
+              ]
+            }
+          },
+          {
+            "months": 6,
+            "when": {
+              "propertyGroups": [
+                "5_8"
+              ],
+              "maxLoanAmount": 1500000
+            }
+          },
+          {
+            "months": 9,
+            "when": {
+              "propertyGroups": [
+                "5_8"
+              ]
+            }
+          },
           {
             "months": 3,
             "when": {
@@ -1751,8 +2038,42 @@
         "shortTermRentalMaxLtvRefinance": 70,
         "shortTermRentalMinFico": 700,
         "shortTermRentalMinDscr": 1,
-        "shortTermRentalLtvReductionPct": 5
-      }
+        "shortTermRentalLtvReductionPct": 5,
+        "shortTermRentalMaxUnits": 1
+      },
+      "borrowerOverlays": [
+        {
+          "residency": "non_permanent_resident",
+          "minFico": 680,
+          "maxLtvPurchase": 75,
+          "maxLtvRefinance": 75,
+          "maxLtvCashOut": 70,
+          "citation": {
+            "investor": "Aspire (Redwood Trust)",
+            "program": "DSCR",
+            "document": "Aspire DSCR Matrix v1.4",
+            "page": "1"
+          }
+        },
+        {
+          "residency": "foreign_national",
+          "minDscr": 1,
+          "minReservesMonths": 9,
+          "maxLtvPurchase": 65,
+          "maxLtvRefinance": 65,
+          "maxLtvCashOut": 60,
+          "propertyGroups": [
+            "1_unit",
+            "2_4"
+          ],
+          "citation": {
+            "investor": "Aspire (Redwood Trust)",
+            "program": "DSCR",
+            "document": "Aspire DSCR Matrix v1.4",
+            "page": "1"
+          }
+        }
+      ]
     },
     {
       "id": "fmc-10-full-doc",
