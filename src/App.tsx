@@ -2,7 +2,19 @@ import { useEffect, useMemo, useState } from 'react';
 import { evaluateScenario } from './engine/evaluate';
 import { loadSampleRules } from './engine/loadSampleRules';
 import type { EvaluationResult, Scenario } from './engine/types';
+import {
+  eligibilityDonut,
+  failureReasonCounts,
+  ficoLtvSeries,
+  programLtvBars,
+} from './charts/derive';
 import { Calculators } from './ui/Calculators';
+import {
+  EligibilityDonut,
+  FailureReasonChart,
+  FicoLtvChart,
+  ProgramLtvChart,
+} from './ui/Charts';
 import { DEFAULT_SCENARIO, PRESETS } from './ui/defaults';
 import { bestAvailableMaxLtv } from './ui/displayLimits';
 import { Results } from './ui/Results';
@@ -36,6 +48,16 @@ export default function App() {
     () => evaluation?.results.filter((item) => item.status === 'eligible').length ?? 0,
     [evaluation],
   );
+  const chartData = useMemo(() => {
+    if (!evaluation) return null;
+    return {
+      donut: eligibilityDonut(evaluation),
+      ltvBars: programLtvBars(rules.programs, scenario),
+      failures: failureReasonCounts(evaluation),
+      ficoSeries: ficoLtvSeries(scenario, rules),
+    };
+  }, [evaluation, scenario]);
+
   const bestLtv = useMemo(() => {
     if (!evaluation) return null;
     const eligibleIds = evaluation.results
@@ -69,6 +91,10 @@ export default function App() {
     setEvaluation(evaluateScenario(next, rules));
     setPage('check');
   }
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [page]);
 
   function toggleTheme() {
     const next: ThemePreference = resolvedTheme === 'dark' ? 'light' : 'dark';
@@ -174,6 +200,26 @@ export default function App() {
                 <strong>{bestLtv != null ? `${bestLtv}%` : '—'}</strong>
                 <span>Highest grid LTV among eligible programs</span>
               </article>
+            </section>
+
+            <section className="chart-grid" aria-label="Scenario charts">
+              <EligibilityDonut slices={chartData?.donut ?? null} empty={!chartData} />
+              <ProgramLtvChart
+                bars={chartData?.ltvBars ?? null}
+                empty={!chartData}
+                onSelect={(programId) => {
+                  document.getElementById(`program-${programId}`)?.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'center',
+                  });
+                }}
+              />
+              <FailureReasonChart counts={chartData?.failures ?? null} empty={!chartData} />
+              <FicoLtvChart
+                points={chartData?.ficoSeries ?? null}
+                scenarioFico={scenario.fico}
+                empty={!chartData}
+              />
             </section>
 
             <section className="presets" aria-label="Sample scenarios">

@@ -64,7 +64,11 @@ export function Results({ evaluation, notes, programs }: Props) {
           {visible.map((result) => {
             const program = programs.find((item) => item.id === result.programId);
             return (
-              <article key={result.programId} className={`card result ${result.status}`}>
+              <article
+                key={result.programId}
+                id={`program-${result.programId}`}
+                className={`card result ${result.status}`}
+              >
                 <header>
                   <div>
                     <p className="investor">{result.investor}</p>
