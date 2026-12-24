@@ -10,9 +10,8 @@
           var stored = localStorage.getItem('scenario-checker-theme');
           var theme = 'dark';
           if (stored === 'light' || stored === 'dark') theme = stored;
-          else if (stored === 'system') {
-            theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-          }
+          else if (window.matchMedia('(prefers-color-scheme: light)').matches) theme = 'light';
+          else if (window.matchMedia('(prefers-color-scheme: dark)').matches) theme = 'dark';
           document.documentElement.dataset.theme = theme;
           document.documentElement.style.colorScheme = theme;
         } catch (error) {}

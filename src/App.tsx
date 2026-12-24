@@ -51,7 +51,9 @@ export default function App() {
 
     const media = window.matchMedia('(prefers-color-scheme: dark)');
     const onChange = () => {
-      if (readStoredTheme() === 'system') {
+      const current = readStoredTheme();
+      if (current === 'system') {
+        setThemePreference('system');
         setResolvedTheme(applyTheme('system'));
       }
     };

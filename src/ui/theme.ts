@@ -5,7 +5,7 @@ const STORAGE_KEY = 'scenario-checker-theme';
 export function readStoredTheme(): ThemePreference {
   const stored = localStorage.getItem(STORAGE_KEY);
   if (stored === 'light' || stored === 'dark' || stored === 'system') return stored;
-  return 'dark';
+  return 'system';
 }
 
 export function systemPrefersDark(): boolean {
