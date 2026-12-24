@@ -1,0 +1,182 @@
+:root {
+  color-scheme: light;
+  --ink: #1c2430;
+  --muted: #5c6773;
+  --line: #d7ddd6;
+  --paper: #f4f1ea;
+  --card: #fffdf8;
+  --navy: #1d3a4c;
+  --teal: #1f6f62;
+  --amber: #8a5a12;
+  --amber-bg: #f3e2c0;
+  --fail: #8d2f2f;
+  --fail-bg: #f8e8e6;
+  --pass: #1d5c45;
+  --pass-bg: #e5f2eb;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at top left, #efe6d4 0, transparent 28%),
+    var(--paper);
+  color: var(--ink);
+}
+
+.page {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+}
+
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: 2.4rem;
+  letter-spacing: -0.03em;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.75rem;
+  color: var(--teal);
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+}
+
+.lede, .card-head p, .source, .empty, label, .checks, .notes, .failures, .warnings, button, input, select {
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+}
+
+.lede { max-width: 46rem; color: var(--muted); line-height: 1.5; }
+
+.banner {
+  margin: 20px 0;
+  padding: 14px 16px;
+  background: var(--amber-bg);
+  color: var(--amber);
+  border: 1px solid #e0c48a;
+  border-radius: 10px;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+}
+
+.presets, .checks, .layout, .calc-grid, .grid {
+  display: flex;
+  gap: 12px;
+}
+
+.presets { flex-wrap: wrap; margin-bottom: 16px; }
+
+.layout {
+  align-items: flex-start;
+}
+
+.stack, .results { flex: 1; min-width: 0; }
+.stack { display: flex; flex-direction: column; gap: 16px; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 10px 30px rgba(28, 36, 48, 0.04);
+}
+
+.card-head h2, .card h3, .result h3 { margin: 0 0 4px; }
+.card-head p { margin: 0 0 14px; color: var(--muted); font-size: 0.92rem; }
+
+.grid, .calc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.calc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+input, select {
+  width: 100%;
+  border: 1px solid #c9d0c8;
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: white;
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+.checks { flex-wrap: wrap; margin: 14px 0; }
+.checks label { flex-direction: row; align-items: center; color: var(--ink); white-space: nowrap; }
+.checks input { width: auto; }
+
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+.primary { background: var(--navy); color: white; }
+.ghost { background: #e7eee9; color: var(--navy); }
+
+.calc-out { font-weight: 700; color: var(--navy); }
+.error { color: var(--fail); }
+
+.notes { margin-bottom: 16px; }
+.notes ul { padding-left: 18px; }
+.notes .warning { color: var(--amber); }
+
+.result-list { display: flex; flex-direction: column; gap: 12px; }
+
+.result {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.result.eligible { background: var(--pass-bg); }
+.result.not_eligible { background: var(--fail-bg); }
+
+.result header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.investor { margin: 0; color: var(--muted); font-size: 0.8rem; font-family: "Avenir Next", "Segoe UI", sans-serif; }
+
+.pill {
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.78rem;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  white-space: nowrap;
+}
+
+.pill.eligible { background: var(--pass); color: white; }
+.pill.not_eligible { background: var(--fail); color: white; }
+
+.failures, .warnings { padding-left: 18px; }
+.failures li, .warnings li { margin-bottom: 8px; }
+.citation {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin-top: 2px;
+}
+
+.pass { color: var(--pass); font-family: "Avenir Next", "Segoe UI", sans-serif; }
+
+@media (max-width: 960px) {
+  .layout, .calc-grid, .grid { display: flex; flex-direction: column; }
+}

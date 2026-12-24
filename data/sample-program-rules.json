@@ -1,0 +1,4846 @@
+{
+  "meta": {
+    "sample": true,
+    "title": "SAMPLE program rules for the borrower scenario checker",
+    "disclaimer": "SAMPLE DATA — not for real loan decisions. Values are a representative subset extracted for software testing. Confirm every rule against the current investor matrix before any live file.",
+    "schemaVersion": "1.0.0",
+    "generated": "2026-12-24"
+  },
+  "notes": [
+    {
+      "id": "sample-only",
+      "severity": "warning",
+      "text": "This rules file is SAMPLE data for building and testing the checker. Do not use it for real loan decisions."
+    },
+    {
+      "id": "fmc-7-superseded",
+      "severity": "info",
+      "text": "FMC 7 Portfolio Closed End Second (01.05.2026) is superseded by FMC 15 Portfolio Closed End Second (05.04.2026). FMC 7 is not modeled."
+    },
+    {
+      "id": "fmc-15-str-conflict",
+      "severity": "warning",
+      "text": "FMC 15 Investor DSCR matrix p.3 says short-term rentals are not eligible, while the p.2 overlay allows STR at 75% LTV on Investor DSCR (not on DSCR Plus). The sample applies the p.2 overlay and flags the conflict. Confirm with the investor."
+    },
+    {
+      "id": "fmc-4-attribution",
+      "severity": "warning",
+      "text": "Matrices labeled FMC 4 are filed with NQM Funding MCAN based on matching date, geography, and program names. Attribution is unconfirmed."
+    },
+    {
+      "id": "unidentified-2024",
+      "severity": "info",
+      "text": "Five 12/01/2024 credit matrices have no issuer named. They are likely outdated and are not modeled."
+    },
+    {
+      "id": "older-fmc-codes",
+      "severity": "info",
+      "text": "FMC 1 (11.10.2025), FMC 8 (07/21/2025), and FMC 18 (2025) are older numbered codes. They may still be current for those codes; they are not in this sample subset."
+    },
+    {
+      "id": "aspire-prepay-conflict",
+      "severity": "warning",
+      "text": "Aspire Expanded guide p.5 lists loans with prepayment penalties as ineligible, while p.4 and the matrices reference a prepay matrix that was not in the library. Prepay is not evaluated here."
+    },
+    {
+      "id": "fmc-master-overlays",
+      "severity": "warning",
+      "text": "The FMC master guide (02.15.2026) includes numbered overlays that can disagree with the product matrices (for example FMC 10 DSCR eligibility and FMC 14 occupancy). This sample follows the product matrices and flags the conflict."
+    },
+    {
+      "id": "no-agency",
+      "severity": "info",
+      "text": "No agency (Fannie/Freddie/FHA/VA) guidelines were in the source batch. All modeled programs are non-QM or DSCR."
+    },
+    {
+      "id": "city-level",
+      "severity": "info",
+      "text": "Some investors exclude Baltimore City or Philadelphia rather than the whole state. Enter a city when the property is in MD or PA so those locality rules can be applied."
+    },
+    {
+      "id": "abbreviated-grids",
+      "severity": "info",
+      "text": "FMC 15 Prime and NQM Funding MCAN Investor DSCR use abbreviated sample grids built from the published example rows. A miss on those programs can mean the sample grid is incomplete, not that the live matrix declines the loan."
+    }
+  ],
+  "programs": [
+    {
+      "id": "aspire-expanded-full-doc",
+      "investor": "Aspire (Redwood Trust)",
+      "name": "Expanded Full Doc",
+      "category": "income",
+      "lienPosition": 1,
+      "source": {
+        "document": "Aspire Expanded Matrix (Full Doc) v1.3",
+        "effective": "2026-08-17",
+        "companion": "Aspire Expanded Eligibility Program Guide v1.3"
+      },
+      "occupancies": [
+        "primary",
+        "second_home",
+        "investment"
+      ],
+      "purposes": [
+        "purchase",
+        "rate_term_refi",
+        "cash_out_refi"
+      ],
+      "docTypes": [
+        "full_doc"
+      ],
+      "propertyTypes": [
+        "sfr",
+        "pud",
+        "condo_warrantable",
+        "condo_nonwarrantable",
+        "condotel",
+        "two_unit",
+        "three_four_unit"
+      ],
+      "minFico": 620,
+      "minLoanAmount": 100000,
+      "maxLoanAmount": 4000000,
+      "minLoanAmountByPropertyType": {
+        "two_unit": 150000,
+        "three_four_unit": 150000
+      },
+      "ltvGrid": {
+        "citation": {
+          "investor": "Aspire (Redwood Trust)",
+          "program": "Expanded Full Doc",
+          "document": "Aspire Expanded Matrix (Full Doc) v1.3",
+          "page": "1"
+        },
+        "rows": [
+          {
+            "minFico": 720,
+            "maxLoanAmount": 1000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 90,
+                "rate_term_refi": 90,
+                "cash_out_refi": 80
+              },
+              "second_home": {
+                "purchase": 85,
+                "rate_term_refi": 85,
+                "cash_out_refi": 75
+              },
+              "investment": {
+                "purchase": 85,
+                "rate_term_refi": 75,
+                "cash_out_refi": 80
+              }
+            }
+          },
+          {
+            "minFico": 700,
+            "maxLoanAmount": 1000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 90,
+                "rate_term_refi": 90,
+                "cash_out_refi": 80
+              },
+              "second_home": {
+                "purchase": 85,
+                "rate_term_refi": 85,
+                "cash_out_refi": 75
+              },
+              "investment": {
+                "purchase": 85,
+                "rate_term_refi": 75,
+                "cash_out_refi": 75
+              }
+            }
+          },
+          {
+            "minFico": 680,
+            "maxLoanAmount": 1000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 90,
+                "rate_term_refi": 90,
+                "cash_out_refi": 75
+              },
+              "second_home": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              },
+              "investment": {
+                "purchase": 80,
+                "rate_term_refi": 75,
+                "cash_out_refi": 70
+              }
+            }
+          },
+          {
+            "minFico": 660,
+            "maxLoanAmount": 1000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              },
+              "second_home": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              },
+              "investment": {
+                "purchase": 75,
+                "rate_term_refi": 75,
+                "cash_out_refi": 70
+              }
+            }
+          },
+          {
+            "minFico": 640,
+            "maxLoanAmount": 1000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 70
+              },
+              "second_home": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": 65
+              },
+              "investment": {
+                "purchase": null,
+                "rate_term_refi": null,
+                "cash_out_refi": null
+              }
+            }
+          },
+          {
+            "minFico": 620,
+            "maxLoanAmount": 1000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 75,
+                "rate_term_refi": 75,
+                "cash_out_refi": null
+              },
+              "second_home": {
+                "purchase": null,
+                "rate_term_refi": null,
+                "cash_out_refi": null
+              },
+              "investment": {
+                "purchase": null,
+                "rate_term_refi": null,
+                "cash_out_refi": null
+              }
+            }
+          },
+          {
+            "minFico": 720,
+            "maxLoanAmount": 1500000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 90,
+                "rate_term_refi": 90,
+                "cash_out_refi": 80
+              },
+              "second_home": {
+                "purchase": 85,
+                "rate_term_refi": 85,
+                "cash_out_refi": 75
+              },
+              "investment": {
+                "purchase": 85,
+                "rate_term_refi": 75,
+                "cash_out_refi": 75
+              }
+            }
+          },
+          {
+            "minFico": 700,
+            "maxLoanAmount": 1500000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 90,
+                "rate_term_refi": 90,
+                "cash_out_refi": 80
+              },
+              "second_home": {
+                "purchase": 85,
+                "rate_term_refi": 85,
+                "cash_out_refi": 75
+              },
+              "investment": {
+                "purchase": 85,
+                "rate_term_refi": 75,
+                "cash_out_refi": 75
+              }
+            }
+          },
+          {
+            "minFico": 680,
+            "maxLoanAmount": 1500000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 85,
+                "rate_term_refi": 85,
+                "cash_out_refi": 75
+              },
+              "second_home": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              },
+              "investment": {
+                "purchase": 80,
+                "rate_term_refi": 75,
+                "cash_out_refi": 70
+              }
+            }
+          },
+          {
+            "minFico": 660,
+            "maxLoanAmount": 1500000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              },
+              "second_home": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              },
+              "investment": {
+                "purchase": 75,
+                "rate_term_refi": 75,
+                "cash_out_refi": 70
+              }
+            }
+          },
+          {
+            "minFico": 640,
+            "maxLoanAmount": 1500000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": 65
+              },
+              "second_home": {
+                "purchase": null,
+                "rate_term_refi": null,
+                "cash_out_refi": null
+              },
+              "investment": {
+                "purchase": null,
+                "rate_term_refi": null,
+                "cash_out_refi": null
+              }
+            }
+          },
+          {
+            "minFico": 720,
+            "maxLoanAmount": 2000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 85,
+                "rate_term_refi": 85,
+                "cash_out_refi": 80
+              },
+              "second_home": {
+                "purchase": 85,
+                "rate_term_refi": 85,
+                "cash_out_refi": 75
+              },
+              "investment": {
+                "purchase": 85,
+                "rate_term_refi": 75,
+                "cash_out_refi": 75
+              }
+            }
+          },
+          {
+            "minFico": 700,
+            "maxLoanAmount": 2000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 85,
+                "rate_term_refi": 85,
+                "cash_out_refi": 80
+              },
+              "second_home": {
+                "purchase": 85,
+                "rate_term_refi": 85,
+                "cash_out_refi": 75
+              },
+              "investment": {
+                "purchase": 80,
+                "rate_term_refi": 75,
+                "cash_out_refi": 75
+              }
+            }
+          },
+          {
+            "minFico": 680,
+            "maxLoanAmount": 2000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              },
+              "second_home": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              },
+              "investment": {
+                "purchase": 80,
+                "rate_term_refi": 70,
+                "cash_out_refi": 70
+              }
+            }
+          },
+          {
+            "minFico": 660,
+            "maxLoanAmount": 2000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              },
+              "second_home": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              },
+              "investment": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": 65
+              }
+            }
+          },
+          {
+            "minFico": 640,
+            "maxLoanAmount": 2000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 65,
+                "rate_term_refi": 65,
+                "cash_out_refi": null
+              },
+              "second_home": {
+                "purchase": null,
+                "rate_term_refi": null,
+                "cash_out_refi": null
+              },
+              "investment": {
+                "purchase": null,
+                "rate_term_refi": null,
+                "cash_out_refi": null
+              }
+            }
+          },
+          {
+            "minFico": 720,
+            "maxLoanAmount": 2500000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 80
+              },
+              "second_home": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              },
+              "investment": {
+                "purchase": 80,
+                "rate_term_refi": null,
+                "cash_out_refi": 70
+              }
+            }
+          },
+          {
+            "minFico": 700,
+            "maxLoanAmount": 2500000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              },
+              "second_home": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              },
+              "investment": {
+                "purchase": 75,
+                "rate_term_refi": null,
+                "cash_out_refi": 65
+              }
+            }
+          },
+          {
+            "minFico": 680,
+            "maxLoanAmount": 2500000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              },
+              "second_home": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              },
+              "investment": {
+                "purchase": 70,
+                "rate_term_refi": null,
+                "cash_out_refi": 60
+              }
+            }
+          },
+          {
+            "minFico": 720,
+            "maxLoanAmount": 3000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 70
+              },
+              "second_home": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 65
+              },
+              "investment": {
+                "purchase": 80,
+                "rate_term_refi": null,
+                "cash_out_refi": null
+              }
+            }
+          },
+          {
+            "minFico": 700,
+            "maxLoanAmount": 3000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 75,
+                "rate_term_refi": 75,
+                "cash_out_refi": 70
+              },
+              "second_home": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": 60
+              },
+              "investment": {
+                "purchase": null,
+                "rate_term_refi": null,
+                "cash_out_refi": null
+              }
+            }
+          },
+          {
+            "minFico": 680,
+            "maxLoanAmount": 3000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": 65
+              },
+              "second_home": {
+                "purchase": null,
+                "rate_term_refi": null,
+                "cash_out_refi": null
+              },
+              "investment": {
+                "purchase": null,
+                "rate_term_refi": null,
+                "cash_out_refi": null
+              }
+            }
+          },
+          {
+            "minFico": 720,
+            "maxLoanAmount": 4000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": 70
+              },
+              "second_home": {
+                "purchase": null,
+                "rate_term_refi": null,
+                "cash_out_refi": null
+              },
+              "investment": {
+                "purchase": null,
+                "rate_term_refi": null,
+                "cash_out_refi": null
+              }
+            }
+          }
+        ]
+      },
+      "reserves": {
+        "citation": {
+          "investor": "Aspire (Redwood Trust)",
+          "program": "Expanded Full Doc",
+          "document": "Aspire Expanded Matrix (Full Doc) v1.3",
+          "page": "1"
+        },
+        "zeroIfLtvAtOrBelow": 65,
+        "rules": [
+          {
+            "months": 3,
+            "when": {
+              "maxLoanAmount": 1000000
+            }
+          },
+          {
+            "months": 6,
+            "when": {
+              "maxLoanAmount": 1500000
+            }
+          },
+          {
+            "months": 9,
+            "when": {
+              "maxLoanAmount": 2500000
+            }
+          },
+          {
+            "months": 12
+          }
+        ]
+      },
+      "credit": {
+        "citation": {
+          "investor": "Aspire (Redwood Trust)",
+          "program": "Expanded Full Doc",
+          "document": "Aspire Expanded Matrix (Full Doc) v1.3",
+          "page": "1"
+        },
+        "minSeasoningMonths": 24,
+        "allowedMortgageLates": [
+          "none",
+          "1x30x12"
+        ]
+      },
+      "geography": {
+        "citation": {
+          "investor": "Aspire (Redwood Trust)",
+          "program": "Expanded Full Doc",
+          "document": "Aspire Expanded Matrix (Full Doc) v1.3",
+          "page": "1"
+        },
+        "ineligibleStates": [
+          "PR",
+          "GU",
+          "VI",
+          "AS",
+          "MP"
+        ],
+        "ineligibleCities": [
+          {
+            "state": "MD",
+            "city": "Baltimore",
+            "occupancies": [
+              "investment"
+            ]
+          }
+        ],
+        "warnings": [
+          {
+            "state": "HI",
+            "message": "Hawaii lava zones 1 and 2 are ineligible. Confirm lava zone before relying on this result."
+          }
+        ]
+      },
+      "dti": {
+        "citation": {
+          "investor": "Aspire (Redwood Trust)",
+          "program": "Expanded Full Doc",
+          "document": "Aspire Expanded Eligibility Program Guide v1.3",
+          "page": "13"
+        },
+        "maxDti": 55,
+        "firstTimeHomebuyerMaxDti": 50
+      },
+      "occupancyOverlays": [
+        {
+          "occupancy": "second_home",
+          "maxUnits": 1,
+          "citation": {
+            "investor": "Aspire (Redwood Trust)",
+            "program": "Expanded Full Doc",
+            "document": "Aspire Expanded Matrix (Full Doc) v1.3",
+            "page": "1"
+          }
+        }
+      ],
+      "propertyOverlays": [
+        {
+          "propertyType": "condo_nonwarrantable",
+          "ltvReductionPct": 5,
+          "maxLtv": 80,
+          "citation": {
+            "investor": "Aspire (Redwood Trust)",
+            "program": "Expanded Full Doc",
+            "document": "Aspire Expanded Matrix (Full Doc) v1.3",
+            "page": "1"
+          }
+        },
+        {
+          "propertyType": "condotel",
+          "ltvReductionPct": 10,
+          "maxLtv": 80,
+          "maxLoanAmount": 1500000,
+          "citation": {
+            "investor": "Aspire (Redwood Trust)",
+            "program": "Expanded Full Doc",
+            "document": "Aspire Expanded Matrix (Full Doc) v1.3",
+            "page": "1"
+          }
+        }
+      ],
+      "flags": {
+        "citation": {
+          "investor": "Aspire (Redwood Trust)",
+          "program": "Expanded Full Doc",
+          "document": "Aspire Expanded Matrix (Full Doc) v1.3",
+          "page": "1"
+        },
+        "firstTimeHomebuyerEligible": true,
+        "firstTimeInvestorEligible": false
+      }
+    },
+    {
+      "id": "aspire-expanded-alt-doc",
+      "investor": "Aspire (Redwood Trust)",
+      "name": "Expanded Alt Doc",
+      "category": "income",
+      "lienPosition": 1,
+      "source": {
+        "document": "Aspire Expanded Matrix (Alt Doc) v1.3",
+        "effective": "2026-08-17",
+        "companion": "Aspire Expanded Eligibility Program Guide v1.3"
+      },
+      "occupancies": [
+        "primary",
+        "second_home",
+        "investment"
+      ],
+      "purposes": [
+        "purchase",
+        "rate_term_refi",
+        "cash_out_refi"
+      ],
+      "docTypes": [
+        "bank_statement",
+        "pnl",
+        "asset_depletion",
+        "asset_utilization",
+        "wvoe",
+        "form_1099"
+      ],
+      "propertyTypes": [
+        "sfr",
+        "pud",
+        "condo_warrantable",
+        "condo_nonwarrantable",
+        "condotel",
+        "two_unit",
+        "three_four_unit"
+      ],
+      "minFico": 620,
+      "minLoanAmount": 100000,
+      "maxLoanAmount": 4000000,
+      "minLoanAmountByPropertyType": {
+        "two_unit": 150000,
+        "three_four_unit": 150000
+      },
+      "ltvGrid": {
+        "citation": {
+          "investor": "Aspire (Redwood Trust)",
+          "program": "Expanded Alt Doc",
+          "document": "Aspire Expanded Matrix (Alt Doc) v1.3",
+          "page": "1"
+        },
+        "rows": [
+          {
+            "minFico": 720,
+            "maxLoanAmount": 1000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 90,
+                "rate_term_refi": 90,
+                "cash_out_refi": 80
+              },
+              "second_home": {
+                "purchase": 85,
+                "rate_term_refi": 85,
+                "cash_out_refi": 75
+              },
+              "investment": {
+                "purchase": 85,
+                "rate_term_refi": 75,
+                "cash_out_refi": 75
+              }
+            }
+          },
+          {
+            "minFico": 700,
+            "maxLoanAmount": 1000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 90,
+                "rate_term_refi": 90,
+                "cash_out_refi": 80
+              },
+              "second_home": {
+                "purchase": 85,
+                "rate_term_refi": 85,
+                "cash_out_refi": 75
+              },
+              "investment": {
+                "purchase": 85,
+                "rate_term_refi": 75,
+                "cash_out_refi": 75
+              }
+            }
+          },
+          {
+            "minFico": 680,
+            "maxLoanAmount": 1000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 90,
+                "rate_term_refi": 90,
+                "cash_out_refi": 75
+              },
+              "second_home": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              },
+              "investment": {
+                "purchase": 80,
+                "rate_term_refi": 70,
+                "cash_out_refi": 70
+              }
+            }
+          },
+          {
+            "minFico": 660,
+            "maxLoanAmount": 1000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              },
+              "second_home": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              },
+              "investment": {
+                "purchase": 75,
+                "rate_term_refi": 70,
+                "cash_out_refi": 70
+              }
+            }
+          },
+          {
+            "minFico": 640,
+            "maxLoanAmount": 1000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": null
+              },
+              "second_home": {
+                "purchase": 65,
+                "rate_term_refi": 65,
+                "cash_out_refi": 60
+              },
+              "investment": {
+                "purchase": null,
+                "rate_term_refi": null,
+                "cash_out_refi": null
+              }
+            }
+          },
+          {
+            "minFico": 620,
+            "maxLoanAmount": 1000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": null
+              },
+              "second_home": {
+                "purchase": null,
+                "rate_term_refi": null,
+                "cash_out_refi": null
+              },
+              "investment": {
+                "purchase": null,
+                "rate_term_refi": null,
+                "cash_out_refi": null
+              }
+            }
+          },
+          {
+            "minFico": 720,
+            "maxLoanAmount": 1500000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 90,
+                "rate_term_refi": 90,
+                "cash_out_refi": 80
+              },
+              "second_home": {
+                "purchase": 85,
+                "rate_term_refi": 85,
+                "cash_out_refi": 75
+              },
+              "investment": {
+                "purchase": 85,
+                "rate_term_refi": 75,
+                "cash_out_refi": 75
+              }
+            }
+          },
+          {
+            "minFico": 700,
+            "maxLoanAmount": 1500000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 90,
+                "rate_term_refi": 90,
+                "cash_out_refi": 80
+              },
+              "second_home": {
+                "purchase": 85,
+                "rate_term_refi": 85,
+                "cash_out_refi": 75
+              },
+              "investment": {
+                "purchase": 85,
+                "rate_term_refi": 75,
+                "cash_out_refi": 75
+              }
+            }
+          },
+          {
+            "minFico": 680,
+            "maxLoanAmount": 1500000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 85,
+                "rate_term_refi": 85,
+                "cash_out_refi": 75
+              },
+              "second_home": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              },
+              "investment": {
+                "purchase": 80,
+                "rate_term_refi": 70,
+                "cash_out_refi": 70
+              }
+            }
+          },
+          {
+            "minFico": 660,
+            "maxLoanAmount": 1500000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              },
+              "second_home": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              },
+              "investment": {
+                "purchase": 75,
+                "rate_term_refi": 70,
+                "cash_out_refi": 70
+              }
+            }
+          },
+          {
+            "minFico": 720,
+            "maxLoanAmount": 2000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 85,
+                "rate_term_refi": 85,
+                "cash_out_refi": 80
+              },
+              "second_home": {
+                "purchase": 85,
+                "rate_term_refi": 85,
+                "cash_out_refi": 75
+              },
+              "investment": {
+                "purchase": 85,
+                "rate_term_refi": 75,
+                "cash_out_refi": 75
+              }
+            }
+          },
+          {
+            "minFico": 700,
+            "maxLoanAmount": 2000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 85,
+                "rate_term_refi": 85,
+                "cash_out_refi": 80
+              },
+              "second_home": {
+                "purchase": 85,
+                "rate_term_refi": 85,
+                "cash_out_refi": 75
+              },
+              "investment": {
+                "purchase": 80,
+                "rate_term_refi": 75,
+                "cash_out_refi": 75
+              }
+            }
+          },
+          {
+            "minFico": 680,
+            "maxLoanAmount": 2000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              },
+              "second_home": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              },
+              "investment": {
+                "purchase": 75,
+                "rate_term_refi": 70,
+                "cash_out_refi": 70
+              }
+            }
+          },
+          {
+            "minFico": 660,
+            "maxLoanAmount": 2000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              },
+              "second_home": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              },
+              "investment": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": 65
+              }
+            }
+          },
+          {
+            "minFico": 720,
+            "maxLoanAmount": 2500000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 80
+              },
+              "second_home": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              },
+              "investment": {
+                "purchase": 80,
+                "rate_term_refi": null,
+                "cash_out_refi": 60
+              }
+            }
+          },
+          {
+            "minFico": 700,
+            "maxLoanAmount": 2500000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              },
+              "second_home": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              },
+              "investment": {
+                "purchase": 70,
+                "rate_term_refi": null,
+                "cash_out_refi": 60
+              }
+            }
+          },
+          {
+            "minFico": 680,
+            "maxLoanAmount": 2500000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              },
+              "second_home": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              },
+              "investment": {
+                "purchase": null,
+                "rate_term_refi": null,
+                "cash_out_refi": null
+              }
+            }
+          },
+          {
+            "minFico": 720,
+            "maxLoanAmount": 3000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 75,
+                "rate_term_refi": 75,
+                "cash_out_refi": 65
+              },
+              "second_home": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": null
+              },
+              "investment": {
+                "purchase": 80,
+                "rate_term_refi": null,
+                "cash_out_refi": null
+              }
+            }
+          },
+          {
+            "minFico": 700,
+            "maxLoanAmount": 3000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 75,
+                "rate_term_refi": 75,
+                "cash_out_refi": 65
+              },
+              "second_home": {
+                "purchase": null,
+                "rate_term_refi": null,
+                "cash_out_refi": null
+              },
+              "investment": {
+                "purchase": null,
+                "rate_term_refi": null,
+                "cash_out_refi": null
+              }
+            }
+          },
+          {
+            "minFico": 680,
+            "maxLoanAmount": 3000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": 65
+              },
+              "second_home": {
+                "purchase": null,
+                "rate_term_refi": null,
+                "cash_out_refi": null
+              },
+              "investment": {
+                "purchase": null,
+                "rate_term_refi": null,
+                "cash_out_refi": null
+              }
+            }
+          },
+          {
+            "minFico": 720,
+            "maxLoanAmount": 4000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": 70
+              },
+              "second_home": {
+                "purchase": null,
+                "rate_term_refi": null,
+                "cash_out_refi": null
+              },
+              "investment": {
+                "purchase": null,
+                "rate_term_refi": null,
+                "cash_out_refi": null
+              }
+            }
+          }
+        ]
+      },
+      "reserves": {
+        "citation": {
+          "investor": "Aspire (Redwood Trust)",
+          "program": "Expanded Alt Doc",
+          "document": "Aspire Expanded Matrix (Alt Doc) v1.3",
+          "page": "1"
+        },
+        "zeroIfLtvAtOrBelow": 65,
+        "rules": [
+          {
+            "months": 3,
+            "when": {
+              "maxLoanAmount": 1000000
+            }
+          },
+          {
+            "months": 6,
+            "when": {
+              "maxLoanAmount": 1500000
+            }
+          },
+          {
+            "months": 9,
+            "when": {
+              "maxLoanAmount": 2500000
+            }
+          },
+          {
+            "months": 12
+          }
+        ]
+      },
+      "credit": {
+        "citation": {
+          "investor": "Aspire (Redwood Trust)",
+          "program": "Expanded Alt Doc",
+          "document": "Aspire Expanded Matrix (Alt Doc) v1.3",
+          "page": "1"
+        },
+        "minSeasoningMonths": 24,
+        "allowedMortgageLates": [
+          "none",
+          "1x30x12"
+        ]
+      },
+      "geography": {
+        "citation": {
+          "investor": "Aspire (Redwood Trust)",
+          "program": "Expanded Alt Doc",
+          "document": "Aspire Expanded Matrix (Alt Doc) v1.3",
+          "page": "1"
+        },
+        "ineligibleStates": [
+          "PR",
+          "GU",
+          "VI",
+          "AS",
+          "MP"
+        ],
+        "ineligibleCities": [
+          {
+            "state": "MD",
+            "city": "Baltimore",
+            "occupancies": [
+              "investment"
+            ]
+          }
+        ],
+        "warnings": [
+          {
+            "state": "HI",
+            "message": "Hawaii lava zones 1 and 2 are ineligible. Confirm lava zone before relying on this result."
+          }
+        ]
+      },
+      "dti": {
+        "citation": {
+          "investor": "Aspire (Redwood Trust)",
+          "program": "Expanded Alt Doc",
+          "document": "Aspire Expanded Eligibility Program Guide v1.3",
+          "page": "13"
+        },
+        "maxDti": 55,
+        "firstTimeHomebuyerMaxDti": 50
+      },
+      "occupancyOverlays": [
+        {
+          "occupancy": "second_home",
+          "maxUnits": 1,
+          "citation": {
+            "investor": "Aspire (Redwood Trust)",
+            "program": "Expanded Alt Doc",
+            "document": "Aspire Expanded Matrix (Alt Doc) v1.3",
+            "page": "1"
+          }
+        }
+      ],
+      "propertyOverlays": [
+        {
+          "propertyType": "condo_nonwarrantable",
+          "ltvReductionPct": 5,
+          "maxLtv": 80,
+          "citation": {
+            "investor": "Aspire (Redwood Trust)",
+            "program": "Expanded Alt Doc",
+            "document": "Aspire Expanded Matrix (Alt Doc) v1.3",
+            "page": "1"
+          }
+        },
+        {
+          "propertyType": "condotel",
+          "ltvReductionPct": 10,
+          "maxLtv": 80,
+          "maxLoanAmount": 1500000,
+          "citation": {
+            "investor": "Aspire (Redwood Trust)",
+            "program": "Expanded Alt Doc",
+            "document": "Aspire Expanded Matrix (Alt Doc) v1.3",
+            "page": "1"
+          }
+        }
+      ],
+      "docTypeOverlays": [
+        {
+          "docType": "pnl",
+          "minFico": 700,
+          "maxLtv": 80,
+          "citation": {
+            "investor": "Aspire (Redwood Trust)",
+            "program": "Expanded Alt Doc",
+            "document": "Aspire Expanded Matrix (Alt Doc) v1.3",
+            "page": "1"
+          }
+        },
+        {
+          "docType": "asset_depletion",
+          "minFico": 660,
+          "maxLtv": 80,
+          "citation": {
+            "investor": "Aspire (Redwood Trust)",
+            "program": "Expanded Alt Doc",
+            "document": "Aspire Expanded Matrix (Alt Doc) v1.3",
+            "page": "1"
+          }
+        },
+        {
+          "docType": "asset_utilization",
+          "minFico": 660,
+          "maxLtv": 80,
+          "citation": {
+            "investor": "Aspire (Redwood Trust)",
+            "program": "Expanded Alt Doc",
+            "document": "Aspire Expanded Matrix (Alt Doc) v1.3",
+            "page": "1"
+          }
+        },
+        {
+          "docType": "wvoe",
+          "minFico": 660,
+          "citation": {
+            "investor": "Aspire (Redwood Trust)",
+            "program": "Expanded Alt Doc",
+            "document": "Aspire Expanded Matrix (Alt Doc) v1.3",
+            "page": "1"
+          }
+        }
+      ],
+      "flags": {
+        "citation": {
+          "investor": "Aspire (Redwood Trust)",
+          "program": "Expanded Alt Doc",
+          "document": "Aspire Expanded Matrix (Alt Doc) v1.3",
+          "page": "1"
+        },
+        "firstTimeHomebuyerEligible": true,
+        "firstTimeInvestorEligible": false
+      }
+    },
+    {
+      "id": "aspire-dscr",
+      "investor": "Aspire (Redwood Trust)",
+      "name": "DSCR",
+      "category": "dscr",
+      "lienPosition": 1,
+      "source": {
+        "document": "Aspire DSCR Matrix v1.4",
+        "effective": "2026-08-17",
+        "companion": "Aspire DSCR Eligibility Program Guide v1.4"
+      },
+      "occupancies": [
+        "investment"
+      ],
+      "purposes": [
+        "purchase",
+        "rate_term_refi",
+        "cash_out_refi"
+      ],
+      "docTypes": [
+        "dscr"
+      ],
+      "propertyTypes": [
+        "sfr",
+        "pud",
+        "condo_warrantable",
+        "condo_nonwarrantable",
+        "condotel",
+        "two_unit",
+        "three_four_unit",
+        "five_eight_unit"
+      ],
+      "minFico": 640,
+      "minLoanAmount": 100000,
+      "maxLoanAmount": 3000000,
+      "minLoanAmountByPropertyType": {
+        "two_unit": 150000,
+        "three_four_unit": 150000,
+        "five_eight_unit": 400000
+      },
+      "maxLoanAmountByPropertyType": {
+        "five_eight_unit": 2000000
+      },
+      "subordinateFinancingAllowed": false,
+      "ltvGrid": {
+        "citation": {
+          "investor": "Aspire (Redwood Trust)",
+          "program": "DSCR",
+          "document": "Aspire DSCR Matrix v1.4",
+          "page": "1"
+        },
+        "rows": [
+          {
+            "minFico": 720,
+            "maxLoanAmount": 1500000,
+            "minDscr": 1,
+            "propertyGroup": "1_4",
+            "maxLtv": {
+              "investment": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              }
+            }
+          },
+          {
+            "minFico": 700,
+            "maxLoanAmount": 1500000,
+            "minDscr": 1,
+            "propertyGroup": "1_4",
+            "maxLtv": {
+              "investment": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 70
+              }
+            }
+          },
+          {
+            "minFico": 680,
+            "maxLoanAmount": 1500000,
+            "minDscr": 1,
+            "propertyGroup": "1_4",
+            "maxLtv": {
+              "investment": {
+                "purchase": 75,
+                "rate_term_refi": 75,
+                "cash_out_refi": null
+              }
+            }
+          },
+          {
+            "minFico": 660,
+            "maxLoanAmount": 1500000,
+            "minDscr": 1,
+            "propertyGroup": "1_4",
+            "maxLtv": {
+              "investment": {
+                "purchase": 75,
+                "rate_term_refi": 75,
+                "cash_out_refi": null
+              }
+            }
+          },
+          {
+            "minFico": 640,
+            "maxLoanAmount": 1500000,
+            "minDscr": 1,
+            "propertyGroup": "1_4",
+            "maxLtv": {
+              "investment": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": null
+              }
+            }
+          },
+          {
+            "minFico": 720,
+            "maxLoanAmount": 2500000,
+            "minDscr": 1,
+            "propertyGroup": "1_4",
+            "maxLtv": {
+              "investment": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 60
+              }
+            }
+          },
+          {
+            "minFico": 700,
+            "maxLoanAmount": 2500000,
+            "minDscr": 1,
+            "propertyGroup": "1_4",
+            "maxLtv": {
+              "investment": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": null
+              }
+            }
+          },
+          {
+            "minFico": 680,
+            "maxLoanAmount": 2500000,
+            "minDscr": 1,
+            "propertyGroup": "1_4",
+            "maxLtv": {
+              "investment": {
+                "purchase": 75,
+                "rate_term_refi": 75,
+                "cash_out_refi": null
+              }
+            }
+          },
+          {
+            "minFico": 660,
+            "maxLoanAmount": 2500000,
+            "minDscr": 1,
+            "propertyGroup": "1_4",
+            "maxLtv": {
+              "investment": {
+                "purchase": 75,
+                "rate_term_refi": 75,
+                "cash_out_refi": null
+              }
+            }
+          },
+          {
+            "minFico": 640,
+            "maxLoanAmount": 2500000,
+            "minDscr": 1,
+            "propertyGroup": "1_4",
+            "maxLtv": {
+              "investment": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": null
+              }
+            }
+          },
+          {
+            "minFico": 720,
+            "maxLoanAmount": 1500000,
+            "minDscr": 0.75,
+            "propertyGroup": "1_4",
+            "maxLtv": {
+              "investment": {
+                "purchase": 75,
+                "rate_term_refi": 75,
+                "cash_out_refi": null
+              }
+            }
+          },
+          {
+            "minFico": 700,
+            "maxLoanAmount": 1500000,
+            "minDscr": 1,
+            "propertyGroup": "5_8",
+            "maxLtv": {
+              "investment": {
+                "purchase": 75,
+                "rate_term_refi": 75,
+                "cash_out_refi": 65
+              }
+            }
+          },
+          {
+            "minFico": 700,
+            "maxLoanAmount": 2000000,
+            "minDscr": 1,
+            "propertyGroup": "5_8",
+            "maxLtv": {
+              "investment": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": 65
+              }
+            }
+          }
+        ]
+      },
+      "reserves": {
+        "citation": {
+          "investor": "Aspire (Redwood Trust)",
+          "program": "DSCR",
+          "document": "Aspire DSCR Matrix v1.4",
+          "page": "1"
+        },
+        "rules": [
+          {
+            "months": 3,
+            "when": {
+              "maxLoanAmount": 1500000
+            }
+          },
+          {
+            "months": 6,
+            "when": {
+              "minLoanAmount": 1500001,
+              "maxLoanAmount": 2500000
+            }
+          },
+          {
+            "months": 9,
+            "when": {
+              "minLoanAmount": 2500001
+            }
+          }
+        ]
+      },
+      "credit": {
+        "citation": {
+          "investor": "Aspire (Redwood Trust)",
+          "program": "DSCR",
+          "document": "Aspire DSCR Eligibility Program Guide v1.4",
+          "page": "20-21"
+        },
+        "minSeasoningMonths": 24,
+        "allowedMortgageLates": [
+          "none",
+          "1x30x12"
+        ]
+      },
+      "geography": {
+        "citation": {
+          "investor": "Aspire (Redwood Trust)",
+          "program": "DSCR",
+          "document": "Aspire DSCR Eligibility Program Guide v1.4",
+          "page": "7"
+        },
+        "ineligibleStates": [
+          "PR",
+          "GU",
+          "VI",
+          "AS",
+          "MP"
+        ],
+        "ineligibleCities": [
+          {
+            "state": "MD",
+            "city": "Baltimore"
+          },
+          {
+            "state": "PA",
+            "city": "Philadelphia"
+          }
+        ],
+        "warnings": [
+          {
+            "state": "HI",
+            "message": "Hawaii lava zones 1 and 2 are ineligible. Confirm lava zone before relying on this result."
+          }
+        ]
+      },
+      "dscr": {
+        "citation": {
+          "investor": "Aspire (Redwood Trust)",
+          "program": "DSCR",
+          "document": "Aspire DSCR Matrix v1.4",
+          "page": "1"
+        },
+        "minDscr": 0.75,
+        "firstTimeInvestorMinDscr": 1,
+        "shortTermRentalMinDscr": 1
+      },
+      "propertyOverlays": [
+        {
+          "propertyType": "condo_nonwarrantable",
+          "ltvReductionPct": 5,
+          "citation": {
+            "investor": "Aspire (Redwood Trust)",
+            "program": "DSCR",
+            "document": "Aspire DSCR Matrix v1.4",
+            "page": "1"
+          }
+        },
+        {
+          "propertyType": "condotel",
+          "ltvReductionPct": 10,
+          "maxLoanAmount": 1500000,
+          "citation": {
+            "investor": "Aspire (Redwood Trust)",
+            "program": "DSCR",
+            "document": "Aspire DSCR Matrix v1.4",
+            "page": "1"
+          }
+        }
+      ],
+      "flags": {
+        "citation": {
+          "investor": "Aspire (Redwood Trust)",
+          "program": "DSCR",
+          "document": "Aspire DSCR Matrix v1.4",
+          "page": "1"
+        },
+        "firstTimeHomebuyerEligible": false,
+        "firstTimeInvestorEligible": true,
+        "firstTimeInvestorMinFico": 700,
+        "firstTimeInvestorMinDscr": 1,
+        "shortTermRentalEligible": true,
+        "shortTermRentalMaxLtv": 75,
+        "shortTermRentalMaxLtvPurchase": 75,
+        "shortTermRentalMaxLtvRefinance": 70,
+        "shortTermRentalMinFico": 700,
+        "shortTermRentalMinDscr": 1,
+        "shortTermRentalLtvReductionPct": 5
+      }
+    },
+    {
+      "id": "fmc-10-full-doc",
+      "investor": "Foundation Mortgage (FMC)",
+      "name": "FMC 10 Full Doc",
+      "category": "income",
+      "lienPosition": 1,
+      "source": {
+        "document": "FMC 10 Program Eligibility & Credit Matrices",
+        "effective": "2026-04-23"
+      },
+      "occupancies": [
+        "primary",
+        "second_home",
+        "investment"
+      ],
+      "purposes": [
+        "purchase",
+        "rate_term_refi",
+        "cash_out_refi"
+      ],
+      "docTypes": [
+        "full_doc"
+      ],
+      "propertyTypes": [
+        "sfr",
+        "condo_warrantable",
+        "condo_nonwarrantable",
+        "condotel",
+        "two_unit",
+        "three_four_unit",
+        "coop"
+      ],
+      "minFico": 660,
+      "minLoanAmount": 125000,
+      "maxLoanAmount": 3000000,
+      "ltvGrid": {
+        "citation": {
+          "investor": "Foundation Mortgage (FMC)",
+          "program": "FMC 10 Full Doc",
+          "document": "FMC 10 Program Eligibility & Credit Matrices",
+          "page": "2"
+        },
+        "rows": [
+          {
+            "minFico": 720,
+            "maxLoanAmount": 3000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 85,
+                "rate_term_refi": 85,
+                "cash_out_refi": 80
+              },
+              "second_home": {
+                "purchase": 85,
+                "rate_term_refi": 85,
+                "cash_out_refi": 80
+              },
+              "investment": {
+                "purchase": 85,
+                "rate_term_refi": 85,
+                "cash_out_refi": 80
+              }
+            }
+          },
+          {
+            "minFico": 700,
+            "maxLoanAmount": 3000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 80
+              },
+              "second_home": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 80
+              },
+              "investment": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 80
+              }
+            }
+          },
+          {
+            "minFico": 680,
+            "maxLoanAmount": 3000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              },
+              "second_home": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              },
+              "investment": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              }
+            }
+          },
+          {
+            "minFico": 660,
+            "maxLoanAmount": 3000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": 70
+              },
+              "second_home": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": 70
+              },
+              "investment": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": 70
+              }
+            }
+          }
+        ]
+      },
+      "reserves": {
+        "citation": {
+          "investor": "Foundation Mortgage (FMC)",
+          "program": "FMC 10 Full Doc",
+          "document": "FMC 10 Program Eligibility & Credit Matrices",
+          "page": "2"
+        },
+        "rules": [
+          {
+            "months": 0,
+            "when": {
+              "purposes": [
+                "rate_term_refi"
+              ],
+              "maxLtv": 65
+            }
+          },
+          {
+            "months": 3,
+            "when": {
+              "maxLoanAmount": 999999
+            }
+          },
+          {
+            "months": 6,
+            "when": {
+              "maxLoanAmount": 1500000
+            }
+          },
+          {
+            "months": 9
+          }
+        ]
+      },
+      "credit": {
+        "citation": {
+          "investor": "Foundation Mortgage (FMC)",
+          "program": "FMC 10 Full Doc",
+          "document": "FMC 10 Program Eligibility & Credit Matrices",
+          "page": "2"
+        },
+        "minSeasoningMonths": 36,
+        "allowedMortgageLates": [
+          "none",
+          "1x30x12"
+        ]
+      },
+      "geography": {
+        "citation": {
+          "investor": "Foundation Mortgage (FMC)",
+          "program": "FMC 10 Full Doc",
+          "document": "FMC 10 Program Eligibility & Credit Matrices",
+          "page": "2"
+        },
+        "ineligibleCities": [
+          {
+            "state": "MD",
+            "city": "Baltimore"
+          },
+          {
+            "state": "PA",
+            "city": "Philadelphia"
+          }
+        ]
+      },
+      "dti": {
+        "citation": {
+          "investor": "Foundation Mortgage (FMC)",
+          "program": "FMC 10 Full Doc",
+          "document": "FMC 10 Program Eligibility & Credit Matrices",
+          "page": "2"
+        },
+        "maxDti": 50,
+        "firstTimeHomebuyerMaxDti": 45
+      },
+      "occupancyOverlays": [
+        {
+          "occupancy": "second_home",
+          "maxLtv": 80,
+          "maxUnits": 1,
+          "citation": {
+            "investor": "Foundation Mortgage (FMC)",
+            "program": "FMC 10 Full Doc",
+            "document": "FMC 10 Program Eligibility & Credit Matrices",
+            "page": "2"
+          }
+        },
+        {
+          "occupancy": "investment",
+          "maxLtv": 80,
+          "minFicoIfLtvAbove": {
+            "ltv": 75,
+            "minFico": 700
+          },
+          "citation": {
+            "investor": "Foundation Mortgage (FMC)",
+            "program": "FMC 10 Full Doc",
+            "document": "FMC 10 Program Eligibility & Credit Matrices",
+            "page": "2"
+          }
+        }
+      ],
+      "propertyOverlays": [
+        {
+          "propertyType": "condo_warrantable",
+          "maxLtv": 85,
+          "citation": {
+            "investor": "Foundation Mortgage (FMC)",
+            "program": "FMC 10 Full Doc",
+            "document": "FMC 10 Program Eligibility & Credit Matrices",
+            "page": "2"
+          }
+        },
+        {
+          "propertyType": "condo_nonwarrantable",
+          "maxLtv": 80,
+          "citation": {
+            "investor": "Foundation Mortgage (FMC)",
+            "program": "FMC 10 Full Doc",
+            "document": "FMC 10 Program Eligibility & Credit Matrices",
+            "page": "2"
+          }
+        },
+        {
+          "propertyType": "two_unit",
+          "maxLtv": 80,
+          "citation": {
+            "investor": "Foundation Mortgage (FMC)",
+            "program": "FMC 10 Full Doc",
+            "document": "FMC 10 Program Eligibility & Credit Matrices",
+            "page": "2"
+          }
+        },
+        {
+          "propertyType": "three_four_unit",
+          "maxLtv": 80,
+          "citation": {
+            "investor": "Foundation Mortgage (FMC)",
+            "program": "FMC 10 Full Doc",
+            "document": "FMC 10 Program Eligibility & Credit Matrices",
+            "page": "2"
+          }
+        },
+        {
+          "propertyType": "condotel",
+          "maxLoanAmount": 1000000,
+          "citation": {
+            "investor": "Foundation Mortgage (FMC)",
+            "program": "FMC 10 Full Doc",
+            "document": "FMC 10 Program Eligibility & Credit Matrices",
+            "page": "2"
+          }
+        }
+      ],
+      "flags": {
+        "citation": {
+          "investor": "Foundation Mortgage (FMC)",
+          "program": "FMC 10 Full Doc",
+          "document": "FMC 10 Program Eligibility & Credit Matrices",
+          "page": "2"
+        },
+        "firstTimeHomebuyerEligible": true
+      }
+    },
+    {
+      "id": "fmc-10-alt-doc",
+      "investor": "Foundation Mortgage (FMC)",
+      "name": "FMC 10 Alt Doc",
+      "category": "income",
+      "lienPosition": 1,
+      "source": {
+        "document": "FMC 10 Program Eligibility & Credit Matrices",
+        "effective": "2026-04-23"
+      },
+      "occupancies": [
+        "primary",
+        "second_home",
+        "investment"
+      ],
+      "purposes": [
+        "purchase",
+        "rate_term_refi",
+        "cash_out_refi"
+      ],
+      "docTypes": [
+        "bank_statement",
+        "pnl",
+        "asset_depletion",
+        "asset_utilization",
+        "wvoe",
+        "form_1099"
+      ],
+      "propertyTypes": [
+        "sfr",
+        "condo_warrantable",
+        "condo_nonwarrantable",
+        "condotel",
+        "two_unit",
+        "three_four_unit",
+        "coop"
+      ],
+      "minFico": 660,
+      "minLoanAmount": 125000,
+      "maxLoanAmount": 3000000,
+      "ltvGrid": {
+        "citation": {
+          "investor": "Foundation Mortgage (FMC)",
+          "program": "FMC 10 Alt Doc",
+          "document": "FMC 10 Program Eligibility & Credit Matrices",
+          "page": "1"
+        },
+        "rows": [
+          {
+            "minFico": 720,
+            "maxLoanAmount": 3000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 85,
+                "rate_term_refi": 85,
+                "cash_out_refi": 80
+              },
+              "second_home": {
+                "purchase": 85,
+                "rate_term_refi": 85,
+                "cash_out_refi": 80
+              },
+              "investment": {
+                "purchase": 85,
+                "rate_term_refi": 85,
+                "cash_out_refi": 80
+              }
+            }
+          },
+          {
+            "minFico": 700,
+            "maxLoanAmount": 3000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 80
+              },
+              "second_home": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 80
+              },
+              "investment": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 80
+              }
+            }
+          },
+          {
+            "minFico": 680,
+            "maxLoanAmount": 3000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              },
+              "second_home": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              },
+              "investment": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              }
+            }
+          },
+          {
+            "minFico": 660,
+            "maxLoanAmount": 3000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": 70
+              },
+              "second_home": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": 70
+              },
+              "investment": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": 70
+              }
+            }
+          }
+        ]
+      },
+      "reserves": {
+        "citation": {
+          "investor": "Foundation Mortgage (FMC)",
+          "program": "FMC 10 Alt Doc",
+          "document": "FMC 10 Program Eligibility & Credit Matrices",
+          "page": "1"
+        },
+        "rules": [
+          {
+            "months": 0,
+            "when": {
+              "purposes": [
+                "rate_term_refi"
+              ],
+              "maxLtv": 65
+            }
+          },
+          {
+            "months": 3,
+            "when": {
+              "maxLoanAmount": 999999
+            }
+          },
+          {
+            "months": 6,
+            "when": {
+              "maxLoanAmount": 1500000
+            }
+          },
+          {
+            "months": 9
+          }
+        ]
+      },
+      "credit": {
+        "citation": {
+          "investor": "Foundation Mortgage (FMC)",
+          "program": "FMC 10 Alt Doc",
+          "document": "FMC 10 Program Eligibility & Credit Matrices",
+          "page": "1"
+        },
+        "minSeasoningMonths": 36,
+        "allowedMortgageLates": [
+          "none",
+          "1x30x12"
+        ]
+      },
+      "geography": {
+        "citation": {
+          "investor": "Foundation Mortgage (FMC)",
+          "program": "FMC 10 Alt Doc",
+          "document": "FMC 10 Program Eligibility & Credit Matrices",
+          "page": "1"
+        },
+        "ineligibleCities": [
+          {
+            "state": "MD",
+            "city": "Baltimore"
+          },
+          {
+            "state": "PA",
+            "city": "Philadelphia"
+          }
+        ]
+      },
+      "dti": {
+        "citation": {
+          "investor": "Foundation Mortgage (FMC)",
+          "program": "FMC 10 Alt Doc",
+          "document": "FMC 10 Program Eligibility & Credit Matrices",
+          "page": "1"
+        },
+        "maxDti": 50,
+        "firstTimeHomebuyerMaxDti": 45
+      },
+      "occupancyOverlays": [
+        {
+          "occupancy": "second_home",
+          "maxLtv": 80,
+          "maxUnits": 1,
+          "citation": {
+            "investor": "Foundation Mortgage (FMC)",
+            "program": "FMC 10 Alt Doc",
+            "document": "FMC 10 Program Eligibility & Credit Matrices",
+            "page": "1"
+          }
+        },
+        {
+          "occupancy": "investment",
+          "maxLtv": 80,
+          "minFicoIfLtvAbove": {
+            "ltv": 75,
+            "minFico": 700
+          },
+          "citation": {
+            "investor": "Foundation Mortgage (FMC)",
+            "program": "FMC 10 Alt Doc",
+            "document": "FMC 10 Program Eligibility & Credit Matrices",
+            "page": "1"
+          }
+        }
+      ],
+      "propertyOverlays": [
+        {
+          "propertyType": "condo_warrantable",
+          "maxLtv": 85,
+          "citation": {
+            "investor": "Foundation Mortgage (FMC)",
+            "program": "FMC 10 Alt Doc",
+            "document": "FMC 10 Program Eligibility & Credit Matrices",
+            "page": "1"
+          }
+        },
+        {
+          "propertyType": "condo_nonwarrantable",
+          "maxLtv": 80,
+          "citation": {
+            "investor": "Foundation Mortgage (FMC)",
+            "program": "FMC 10 Alt Doc",
+            "document": "FMC 10 Program Eligibility & Credit Matrices",
+            "page": "1"
+          }
+        },
+        {
+          "propertyType": "two_unit",
+          "maxLtv": 80,
+          "citation": {
+            "investor": "Foundation Mortgage (FMC)",
+            "program": "FMC 10 Alt Doc",
+            "document": "FMC 10 Program Eligibility & Credit Matrices",
+            "page": "1"
+          }
+        },
+        {
+          "propertyType": "three_four_unit",
+          "maxLtv": 80,
+          "citation": {
+            "investor": "Foundation Mortgage (FMC)",
+            "program": "FMC 10 Alt Doc",
+            "document": "FMC 10 Program Eligibility & Credit Matrices",
+            "page": "1"
+          }
+        },
+        {
+          "propertyType": "condotel",
+          "maxLoanAmount": 1000000,
+          "citation": {
+            "investor": "Foundation Mortgage (FMC)",
+            "program": "FMC 10 Alt Doc",
+            "document": "FMC 10 Program Eligibility & Credit Matrices",
+            "page": "1"
+          }
+        }
+      ],
+      "flags": {
+        "citation": {
+          "investor": "Foundation Mortgage (FMC)",
+          "program": "FMC 10 Alt Doc",
+          "document": "FMC 10 Program Eligibility & Credit Matrices",
+          "page": "1"
+        },
+        "firstTimeHomebuyerEligible": true
+      },
+      "docTypeOverlays": [
+        {
+          "docType": "wvoe",
+          "minFico": 680,
+          "occupancies": [
+            "primary"
+          ],
+          "citation": {
+            "investor": "Foundation Mortgage (FMC)",
+            "program": "FMC 10 Alt Doc",
+            "document": "FMC 10 Program Eligibility & Credit Matrices",
+            "page": "1"
+          }
+        },
+        {
+          "docType": "pnl",
+          "maxLoanAmount": 2000000,
+          "citation": {
+            "investor": "Foundation Mortgage (FMC)",
+            "program": "FMC 10 Alt Doc",
+            "document": "FMC 10 Program Eligibility & Credit Matrices",
+            "page": "1"
+          }
+        },
+        {
+          "docType": "asset_depletion",
+          "maxLtv": 80,
+          "citation": {
+            "investor": "Foundation Mortgage (FMC)",
+            "program": "FMC 10 Alt Doc",
+            "document": "FMC 10 Program Eligibility & Credit Matrices",
+            "page": "1"
+          }
+        },
+        {
+          "docType": "asset_utilization",
+          "maxLtv": 80,
+          "citation": {
+            "investor": "Foundation Mortgage (FMC)",
+            "program": "FMC 10 Alt Doc",
+            "document": "FMC 10 Program Eligibility & Credit Matrices",
+            "page": "1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fmc-10-dscr",
+      "investor": "Foundation Mortgage (FMC)",
+      "name": "FMC 10 DSCR Investor",
+      "category": "dscr",
+      "lienPosition": 1,
+      "source": {
+        "document": "FMC 10 Program Eligibility & Credit Matrices",
+        "effective": "2026-04-23"
+      },
+      "occupancies": [
+        "investment"
+      ],
+      "purposes": [
+        "purchase",
+        "rate_term_refi",
+        "cash_out_refi"
+      ],
+      "docTypes": [
+        "dscr"
+      ],
+      "propertyTypes": [
+        "sfr",
+        "condo_warrantable",
+        "condo_nonwarrantable",
+        "condotel",
+        "two_unit",
+        "three_four_unit"
+      ],
+      "minFico": 700,
+      "minLoanAmount": 100000,
+      "maxLoanAmount": 3000000,
+      "subordinateFinancingAllowed": false,
+      "ltvGrid": {
+        "citation": {
+          "investor": "Foundation Mortgage (FMC)",
+          "program": "FMC 10 DSCR Investor",
+          "document": "FMC 10 Program Eligibility & Credit Matrices",
+          "page": "3"
+        },
+        "rows": [
+          {
+            "minFico": 700,
+            "maxLoanAmount": 3000000,
+            "maxLtv": {
+              "investment": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              }
+            },
+            "minDscr": 1
+          },
+          {
+            "minFico": 720,
+            "maxLoanAmount": 1500000,
+            "maxLtv": {
+              "investment": {
+                "purchase": 75,
+                "rate_term_refi": 75,
+                "cash_out_refi": 70
+              }
+            },
+            "minDscr": 0.8,
+            "maxDscr": 0.999
+          }
+        ]
+      },
+      "reserves": {
+        "citation": {
+          "investor": "Foundation Mortgage (FMC)",
+          "program": "FMC 10 DSCR Investor",
+          "document": "FMC 10 Program Eligibility & Credit Matrices",
+          "page": "3"
+        },
+        "rules": [
+          {
+            "months": 12,
+            "when": {
+              "firstTimeInvestor": true
+            }
+          },
+          {
+            "months": 3,
+            "when": {
+              "maxLoanAmount": 999999
+            }
+          },
+          {
+            "months": 6,
+            "when": {
+              "maxLoanAmount": 1500000
+            }
+          },
+          {
+            "months": 9
+          }
+        ]
+      },
+      "credit": {
+        "citation": {
+          "investor": "Foundation Mortgage (FMC)",
+          "program": "FMC 10 DSCR Investor",
+          "document": "FMC 10 Program Eligibility & Credit Matrices",
+          "page": "3"
+        },
+        "minSeasoningMonths": 36,
+        "allowedMortgageLates": [
+          "none",
+          "1x30x12"
+        ]
+      },
+      "geography": {
+        "citation": {
+          "investor": "Foundation Mortgage (FMC)",
+          "program": "FMC 10 DSCR Investor",
+          "document": "FMC 10 Program Eligibility & Credit Matrices",
+          "page": "3"
+        },
+        "ineligibleCities": [
+          {
+            "state": "MD",
+            "city": "Baltimore"
+          },
+          {
+            "state": "PA",
+            "city": "Philadelphia"
+          }
+        ]
+      },
+      "dscr": {
+        "citation": {
+          "investor": "Foundation Mortgage (FMC)",
+          "program": "FMC 10 DSCR Investor",
+          "document": "FMC 10 Program Eligibility & Credit Matrices",
+          "page": "3"
+        },
+        "minDscr": 0.8,
+        "firstTimeInvestorMinDscr": 1
+      },
+      "propertyOverlays": [
+        {
+          "propertyType": "condo_warrantable",
+          "maxLtv": 80,
+          "citation": {
+            "investor": "Foundation Mortgage (FMC)",
+            "program": "FMC 10 DSCR Investor",
+            "document": "FMC 10 Program Eligibility & Credit Matrices",
+            "page": "3"
+          }
+        },
+        {
+          "propertyType": "condo_nonwarrantable",
+          "maxLtv": 75,
+          "citation": {
+            "investor": "Foundation Mortgage (FMC)",
+            "program": "FMC 10 DSCR Investor",
+            "document": "FMC 10 Program Eligibility & Credit Matrices",
+            "page": "3"
+          }
+        },
+        {
+          "propertyType": "two_unit",
+          "maxLtv": 80,
+          "citation": {
+            "investor": "Foundation Mortgage (FMC)",
+            "program": "FMC 10 DSCR Investor",
+            "document": "FMC 10 Program Eligibility & Credit Matrices",
+            "page": "3"
+          }
+        },
+        {
+          "propertyType": "three_four_unit",
+          "maxLtv": 80,
+          "citation": {
+            "investor": "Foundation Mortgage (FMC)",
+            "program": "FMC 10 DSCR Investor",
+            "document": "FMC 10 Program Eligibility & Credit Matrices",
+            "page": "3"
+          }
+        }
+      ],
+      "flags": {
+        "citation": {
+          "investor": "Foundation Mortgage (FMC)",
+          "program": "FMC 10 DSCR Investor",
+          "document": "FMC 10 Program Eligibility & Credit Matrices",
+          "page": "3"
+        },
+        "firstTimeHomebuyerEligible": false,
+        "firstTimeInvestorEligible": true,
+        "firstTimeInvestorMinDscr": 1,
+        "shortTermRentalEligible": true,
+        "shortTermRentalLtvReductionPct": 5
+      }
+    },
+    {
+      "id": "fmc-15-investor-dscr",
+      "investor": "Foundation Mortgage (FMC)",
+      "name": "FMC 15 Investor DSCR",
+      "category": "dscr",
+      "lienPosition": 1,
+      "source": {
+        "document": "FMC 15 Investor DSCR / DSCR Plus Matrix",
+        "effective": "2026-05-04"
+      },
+      "occupancies": [
+        "investment"
+      ],
+      "purposes": [
+        "purchase",
+        "rate_term_refi",
+        "cash_out_refi"
+      ],
+      "docTypes": [
+        "dscr"
+      ],
+      "propertyTypes": [
+        "sfr",
+        "pud",
+        "condo_warrantable",
+        "condo_nonwarrantable",
+        "two_unit",
+        "three_four_unit"
+      ],
+      "minFico": 620,
+      "minLoanAmount": 100000,
+      "maxLoanAmount": 3000000,
+      "ltvGrid": {
+        "citation": {
+          "investor": "Foundation Mortgage (FMC)",
+          "program": "FMC 15 Investor DSCR",
+          "document": "FMC 15 Investor DSCR / DSCR Plus Matrix",
+          "page": "1"
+        },
+        "rows": [
+          {
+            "minFico": 740,
+            "maxLoanAmount": 1500000,
+            "minDscr": 1,
+            "maxLtv": {
+              "investment": {
+                "purchase": 85,
+                "rate_term_refi": 85,
+                "cash_out_refi": 75
+              }
+            }
+          },
+          {
+            "minFico": 740,
+            "maxLoanAmount": 2000000,
+            "minDscr": 1,
+            "maxLtv": {
+              "investment": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              }
+            }
+          },
+          {
+            "minFico": 740,
+            "maxLoanAmount": 2500000,
+            "minDscr": 1,
+            "maxLtv": {
+              "investment": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": 65
+              }
+            }
+          },
+          {
+            "minFico": 740,
+            "maxLoanAmount": 3000000,
+            "minDscr": 1,
+            "maxLtv": {
+              "investment": {
+                "purchase": 65,
+                "rate_term_refi": 65,
+                "cash_out_refi": null
+              }
+            }
+          },
+          {
+            "minFico": 720,
+            "maxLoanAmount": 1500000,
+            "minDscr": 1,
+            "maxLtv": {
+              "investment": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              }
+            }
+          },
+          {
+            "minFico": 720,
+            "maxLoanAmount": 2000000,
+            "minDscr": 1,
+            "maxLtv": {
+              "investment": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              }
+            }
+          },
+          {
+            "minFico": 720,
+            "maxLoanAmount": 2500000,
+            "minDscr": 1,
+            "maxLtv": {
+              "investment": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": 65
+              }
+            }
+          },
+          {
+            "minFico": 720,
+            "maxLoanAmount": 3000000,
+            "minDscr": 1,
+            "maxLtv": {
+              "investment": {
+                "purchase": 65,
+                "rate_term_refi": 65,
+                "cash_out_refi": null
+              }
+            }
+          },
+          {
+            "minFico": 700,
+            "maxLoanAmount": 1500000,
+            "minDscr": 1,
+            "maxLtv": {
+              "investment": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              }
+            }
+          },
+          {
+            "minFico": 700,
+            "maxLoanAmount": 2000000,
+            "minDscr": 1,
+            "maxLtv": {
+              "investment": {
+                "purchase": 75,
+                "rate_term_refi": 75,
+                "cash_out_refi": 65
+              }
+            }
+          },
+          {
+            "minFico": 700,
+            "maxLoanAmount": 2500000,
+            "minDscr": 1,
+            "maxLtv": {
+              "investment": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": 60
+              }
+            }
+          },
+          {
+            "minFico": 700,
+            "maxLoanAmount": 3000000,
+            "minDscr": 1,
+            "maxLtv": {
+              "investment": {
+                "purchase": 65,
+                "rate_term_refi": 65,
+                "cash_out_refi": null
+              }
+            }
+          },
+          {
+            "minFico": 660,
+            "maxLoanAmount": 1500000,
+            "minDscr": 1,
+            "maxLtv": {
+              "investment": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 70
+              }
+            }
+          },
+          {
+            "minFico": 660,
+            "maxLoanAmount": 2000000,
+            "minDscr": 1,
+            "maxLtv": {
+              "investment": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": 65
+              }
+            }
+          },
+          {
+            "minFico": 660,
+            "maxLoanAmount": 2500000,
+            "minDscr": 1,
+            "maxLtv": {
+              "investment": {
+                "purchase": 65,
+                "rate_term_refi": 65,
+                "cash_out_refi": null
+              }
+            }
+          },
+          {
+            "minFico": 640,
+            "maxLoanAmount": 1000000,
+            "minDscr": 1,
+            "maxLtv": {
+              "investment": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 70
+              }
+            }
+          },
+          {
+            "minFico": 640,
+            "maxLoanAmount": 1500000,
+            "minDscr": 1,
+            "maxLtv": {
+              "investment": {
+                "purchase": 75,
+                "rate_term_refi": 75,
+                "cash_out_refi": 70
+              }
+            }
+          },
+          {
+            "minFico": 640,
+            "maxLoanAmount": 2000000,
+            "minDscr": 1,
+            "maxLtv": {
+              "investment": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": 65
+              }
+            }
+          },
+          {
+            "minFico": 620,
+            "maxLoanAmount": 1000000,
+            "minDscr": 1,
+            "maxLtv": {
+              "investment": {
+                "purchase": 75,
+                "rate_term_refi": 75,
+                "cash_out_refi": 70
+              }
+            }
+          },
+          {
+            "minFico": 620,
+            "maxLoanAmount": 1500000,
+            "minDscr": 1,
+            "maxLtv": {
+              "investment": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": null
+              }
+            }
+          },
+          {
+            "minFico": 620,
+            "maxLoanAmount": 2000000,
+            "minDscr": 1,
+            "maxLtv": {
+              "investment": {
+                "purchase": 65,
+                "rate_term_refi": 65,
+                "cash_out_refi": null
+              }
+            }
+          },
+          {
+            "minFico": 720,
+            "maxLoanAmount": 2000000,
+            "minDscr": 0.75,
+            "maxDscr": 0.999,
+            "maxLtv": {
+              "investment": {
+                "purchase": 75,
+                "rate_term_refi": 75,
+                "cash_out_refi": 70
+              }
+            }
+          },
+          {
+            "minFico": 700,
+            "maxLoanAmount": 2000000,
+            "minDscr": 0.75,
+            "maxDscr": 0.999,
+            "maxLtv": {
+              "investment": {
+                "purchase": 65,
+                "rate_term_refi": 65,
+                "cash_out_refi": null
+              }
+            }
+          },
+          {
+            "minFico": 680,
+            "maxLoanAmount": 1500000,
+            "minDscr": 0.75,
+            "maxDscr": 0.999,
+            "maxLtv": {
+              "investment": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": null
+              }
+            }
+          }
+        ]
+      },
+      "reserves": {
+        "citation": {
+          "investor": "Foundation Mortgage (FMC)",
+          "program": "FMC 15 Investor DSCR",
+          "document": "FMC 15 Investor DSCR / DSCR Plus Matrix",
+          "page": "3"
+        },
+        "rules": [
+          {
+            "months": 0,
+            "when": {
+              "maxLoanAmount": 1499999,
+              "maxLtv": 69.99,
+              "minDscr": 1
+            }
+          },
+          {
+            "months": 6,
+            "when": {
+              "maxLoanAmount": 1499999,
+              "minLtv": 70,
+              "minDscr": 1
+            }
+          },
+          {
+            "months": 9,
+            "when": {
+              "minLoanAmount": 1500000,
+              "minDscr": 1
+            }
+          },
+          {
+            "months": 6,
+            "when": {
+              "maxLoanAmount": 1499999,
+              "maxDscr": 0.999
+            }
+          },
+          {
+            "months": 9,
+            "when": {
+              "minLoanAmount": 1500000,
+              "maxDscr": 0.999
+            }
+          }
+        ]
+      },
+      "credit": {
+        "citation": {
+          "investor": "Foundation Mortgage (FMC)",
+          "program": "FMC 15 Investor DSCR",
+          "document": "FMC 15 Investor DSCR / DSCR Plus Matrix",
+          "page": "2"
+        },
+        "minSeasoningMonths": 36,
+        "allowedMortgageLates": [
+          "none",
+          "1x30x12"
+        ]
+      },
+      "geography": {
+        "citation": {
+          "investor": "Foundation Mortgage (FMC)",
+          "program": "FMC 15 Investor DSCR",
+          "document": "FMC 15 Investor DSCR / DSCR Plus Matrix",
+          "page": "3"
+        },
+        "warnings": [
+          {
+            "state": "GA",
+            "message": "Confirm entity-closing requirements for Georgia investor loans on this matrix."
+          }
+        ]
+      },
+      "dscr": {
+        "citation": {
+          "investor": "Foundation Mortgage (FMC)",
+          "program": "FMC 15 Investor DSCR",
+          "document": "FMC 15 Investor DSCR / DSCR Plus Matrix",
+          "page": "1"
+        },
+        "minDscr": 0.75,
+        "firstTimeInvestorMinDscr": 1
+      },
+      "propertyOverlays": [
+        {
+          "propertyType": "condo_warrantable",
+          "maxLtv": 80,
+          "citation": {
+            "investor": "Foundation Mortgage (FMC)",
+            "program": "FMC 15 Investor DSCR",
+            "document": "FMC 15 Investor DSCR / DSCR Plus Matrix",
+            "page": "2"
+          }
+        },
+        {
+          "propertyType": "condo_nonwarrantable",
+          "maxLtv": 80,
+          "citation": {
+            "investor": "Foundation Mortgage (FMC)",
+            "program": "FMC 15 Investor DSCR",
+            "document": "FMC 15 Investor DSCR / DSCR Plus Matrix",
+            "page": "2"
+          }
+        }
+      ],
+      "flags": {
+        "citation": {
+          "investor": "Foundation Mortgage (FMC)",
+          "program": "FMC 15 Investor DSCR",
+          "document": "FMC 15 Investor DSCR / DSCR Plus Matrix",
+          "page": "2"
+        },
+        "firstTimeHomebuyerEligible": true,
+        "firstTimeInvestorEligible": true,
+        "firstTimeInvestorMinFico": 680,
+        "firstTimeInvestorMinDscr": 1,
+        "shortTermRentalEligible": true,
+        "shortTermRentalMaxLtv": 75
+      }
+    },
+    {
+      "id": "fmc-15-prime",
+      "investor": "Foundation Mortgage (FMC)",
+      "name": "FMC 15 Prime",
+      "category": "income",
+      "lienPosition": 1,
+      "source": {
+        "document": "FMC 15 Prime / Prime Plus Matrix",
+        "effective": "2026-05-04"
+      },
+      "occupancies": [
+        "primary",
+        "second_home",
+        "investment"
+      ],
+      "purposes": [
+        "purchase",
+        "rate_term_refi",
+        "cash_out_refi"
+      ],
+      "docTypes": [
+        "full_doc",
+        "bank_statement",
+        "form_1099",
+        "pnl",
+        "wvoe",
+        "asset_utilization"
+      ],
+      "propertyTypes": [
+        "sfr",
+        "pud",
+        "condo_warrantable",
+        "two_unit",
+        "three_four_unit",
+        "coop"
+      ],
+      "minFico": 660,
+      "minLoanAmount": 125000,
+      "maxLoanAmount": 3500000,
+      "ltvGrid": {
+        "citation": {
+          "investor": "Foundation Mortgage (FMC)",
+          "program": "FMC 15 Prime",
+          "document": "FMC 15 Prime / Prime Plus Matrix",
+          "page": "1"
+        },
+        "rows": [
+          {
+            "minFico": 720,
+            "maxLoanAmount": 1500000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 90,
+                "rate_term_refi": 85,
+                "cash_out_refi": 80
+              },
+              "second_home": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              },
+              "investment": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              }
+            }
+          },
+          {
+            "minFico": 700,
+            "maxLoanAmount": 1000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 90,
+                "rate_term_refi": 85,
+                "cash_out_refi": 80
+              },
+              "second_home": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              },
+              "investment": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              }
+            }
+          },
+          {
+            "minFico": 700,
+            "maxLoanAmount": 1500000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 85,
+                "rate_term_refi": 85,
+                "cash_out_refi": 80
+              },
+              "second_home": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              },
+              "investment": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              }
+            }
+          },
+          {
+            "minFico": 680,
+            "maxLoanAmount": 2000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 85,
+                "rate_term_refi": 85,
+                "cash_out_refi": 75
+              },
+              "second_home": {
+                "purchase": 75,
+                "rate_term_refi": 75,
+                "cash_out_refi": 70
+              },
+              "investment": {
+                "purchase": 75,
+                "rate_term_refi": 75,
+                "cash_out_refi": 70
+              }
+            }
+          },
+          {
+            "minFico": 660,
+            "maxLoanAmount": 2000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 85,
+                "rate_term_refi": 80,
+                "cash_out_refi": 70
+              },
+              "second_home": {
+                "purchase": 75,
+                "rate_term_refi": 75,
+                "cash_out_refi": 70
+              },
+              "investment": {
+                "purchase": 80,
+                "rate_term_refi": 75,
+                "cash_out_refi": 70
+              }
+            }
+          },
+          {
+            "minFico": 700,
+            "maxLoanAmount": 3000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 70
+              },
+              "second_home": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": 65
+              },
+              "investment": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": null
+              }
+            }
+          },
+          {
+            "minFico": 720,
+            "maxLoanAmount": 3000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 70
+              },
+              "second_home": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": 65
+              },
+              "investment": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": null
+              }
+            }
+          }
+        ]
+      },
+      "reserves": {
+        "citation": {
+          "investor": "Foundation Mortgage (FMC)",
+          "program": "FMC 15 Prime",
+          "document": "FMC 15 Prime / Prime Plus Matrix",
+          "page": "3"
+        },
+        "rules": [
+          {
+            "months": 0,
+            "when": {
+              "purposes": [
+                "rate_term_refi"
+              ],
+              "maxLtv": 60
+            }
+          },
+          {
+            "months": 3,
+            "when": {
+              "docTypes": [
+                "full_doc",
+                "form_1099"
+              ]
+            }
+          },
+          {
+            "months": 6,
+            "when": {
+              "docTypes": [
+                "bank_statement",
+                "pnl",
+                "wvoe",
+                "asset_utilization"
+              ]
+            }
+          }
+        ]
+      },
+      "credit": {
+        "citation": {
+          "investor": "Foundation Mortgage (FMC)",
+          "program": "FMC 15 Prime",
+          "document": "FMC 15 Prime / Prime Plus Matrix",
+          "page": "4"
+        },
+        "minSeasoningMonths": 48,
+        "allowedMortgageLates": [
+          "none"
+        ]
+      },
+      "geography": {
+        "citation": {
+          "investor": "Foundation Mortgage (FMC)",
+          "program": "FMC 15 Prime",
+          "document": "FMC 15 Prime / Prime Plus Matrix",
+          "page": "3"
+        }
+      },
+      "dti": {
+        "citation": {
+          "investor": "Foundation Mortgage (FMC)",
+          "program": "FMC 15 Prime",
+          "document": "FMC 15 Prime / Prime Plus Matrix",
+          "page": "3"
+        },
+        "maxDti": 50,
+        "maxDtiIfLtvAbove": {
+          "ltv": 85,
+          "maxDti": 45
+        }
+      },
+      "occupancyOverlays": [
+        {
+          "occupancy": "second_home",
+          "maxUnits": 1,
+          "citation": {
+            "investor": "Foundation Mortgage (FMC)",
+            "program": "FMC 15 Prime",
+            "document": "FMC 15 Prime / Prime Plus Matrix",
+            "page": "3"
+          }
+        }
+      ],
+      "docTypeOverlays": [
+        {
+          "docType": "pnl",
+          "minFico": 680,
+          "maxLtv": 80,
+          "maxLoanAmount": 2000000,
+          "occupancies": [
+            "primary"
+          ],
+          "citation": {
+            "investor": "Foundation Mortgage (FMC)",
+            "program": "FMC 15 Prime",
+            "document": "FMC 15 Prime / Prime Plus Matrix",
+            "page": "3"
+          }
+        },
+        {
+          "docType": "wvoe",
+          "minFico": 680,
+          "maxLtv": 80,
+          "maxLoanAmount": 1500000,
+          "occupancies": [
+            "primary"
+          ],
+          "citation": {
+            "investor": "Foundation Mortgage (FMC)",
+            "program": "FMC 15 Prime",
+            "document": "FMC 15 Prime / Prime Plus Matrix",
+            "page": "3"
+          }
+        }
+      ],
+      "flags": {
+        "citation": {
+          "investor": "Foundation Mortgage (FMC)",
+          "program": "FMC 15 Prime",
+          "document": "FMC 15 Prime / Prime Plus Matrix",
+          "page": "3"
+        },
+        "shortTermRentalEligible": false
+      }
+    },
+    {
+      "id": "fmc-15-ces",
+      "investor": "Foundation Mortgage (FMC)",
+      "name": "FMC 15 Portfolio Closed End Second",
+      "category": "closed_end_second",
+      "lienPosition": 2,
+      "source": {
+        "document": "FMC 15 Portfolio Closed End Second Matrix",
+        "effective": "2026-05-04"
+      },
+      "occupancies": [
+        "primary",
+        "second_home",
+        "investment"
+      ],
+      "purposes": [
+        "purchase",
+        "rate_term_refi",
+        "cash_out_refi"
+      ],
+      "docTypes": [
+        "full_doc",
+        "form_1099",
+        "bank_statement",
+        "pnl",
+        "wvoe",
+        "dscr"
+      ],
+      "propertyTypes": [
+        "sfr",
+        "pud",
+        "condo_warrantable",
+        "two_unit",
+        "three_four_unit"
+      ],
+      "minFico": 680,
+      "minLoanAmount": 150000,
+      "maxLoanAmount": 750000,
+      "ltvGrid": {
+        "citation": {
+          "investor": "Foundation Mortgage (FMC)",
+          "program": "FMC 15 Portfolio CES",
+          "document": "FMC 15 Portfolio Closed End Second Matrix",
+          "page": "1"
+        },
+        "rows": [
+          {
+            "minFico": 700,
+            "minLoanAmount": 150000,
+            "maxLoanAmount": 350000,
+            "docTypes": [
+              "full_doc",
+              "form_1099"
+            ],
+            "maxLtv": {
+              "primary": {
+                "purchase": 90,
+                "rate_term_refi": 90,
+                "cash_out_refi": 90
+              },
+              "second_home": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 80
+              },
+              "investment": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 80
+              }
+            }
+          },
+          {
+            "minFico": 700,
+            "minLoanAmount": 150000,
+            "maxLoanAmount": 350000,
+            "docTypes": [
+              "full_doc",
+              "form_1099",
+              "bank_statement",
+              "pnl",
+              "wvoe"
+            ],
+            "maxLtv": {
+              "primary": {
+                "purchase": 85,
+                "rate_term_refi": 85,
+                "cash_out_refi": 85
+              },
+              "second_home": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 80
+              },
+              "investment": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 80
+              }
+            }
+          },
+          {
+            "minFico": 680,
+            "minLoanAmount": 150000,
+            "maxLoanAmount": 350000,
+            "docTypes": [
+              "full_doc",
+              "form_1099",
+              "bank_statement",
+              "pnl",
+              "wvoe"
+            ],
+            "maxLtv": {
+              "primary": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 80
+              },
+              "second_home": {
+                "purchase": 75,
+                "rate_term_refi": 75,
+                "cash_out_refi": 75
+              },
+              "investment": {
+                "purchase": 75,
+                "rate_term_refi": 75,
+                "cash_out_refi": 75
+              }
+            }
+          },
+          {
+            "minFico": 720,
+            "minLoanAmount": 350001,
+            "maxLoanAmount": 500000,
+            "docTypes": [
+              "full_doc",
+              "form_1099"
+            ],
+            "maxLtv": {
+              "primary": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 80
+              },
+              "second_home": {
+                "purchase": 75,
+                "rate_term_refi": 75,
+                "cash_out_refi": 75
+              },
+              "investment": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": 70
+              }
+            }
+          },
+          {
+            "minFico": 700,
+            "minLoanAmount": 350001,
+            "maxLoanAmount": 500000,
+            "docTypes": [
+              "full_doc",
+              "form_1099",
+              "bank_statement",
+              "pnl",
+              "wvoe"
+            ],
+            "maxLtv": {
+              "primary": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 80
+              },
+              "second_home": {
+                "purchase": 75,
+                "rate_term_refi": 75,
+                "cash_out_refi": 75
+              },
+              "investment": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": 70
+              }
+            }
+          },
+          {
+            "minFico": 720,
+            "minLoanAmount": 500001,
+            "maxLoanAmount": 750000,
+            "docTypes": [
+              "full_doc",
+              "form_1099",
+              "bank_statement",
+              "pnl",
+              "wvoe"
+            ],
+            "maxLtv": {
+              "primary": {
+                "purchase": 75,
+                "rate_term_refi": 75,
+                "cash_out_refi": 75
+              },
+              "second_home": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": 70
+              },
+              "investment": {
+                "purchase": 65,
+                "rate_term_refi": 65,
+                "cash_out_refi": 65
+              }
+            }
+          },
+          {
+            "minFico": 720,
+            "minLoanAmount": 150000,
+            "maxLoanAmount": 350000,
+            "minDscr": 1,
+            "docTypes": [
+              "dscr"
+            ],
+            "maxLtv": {
+              "investment": {
+                "purchase": 75,
+                "rate_term_refi": 75,
+                "cash_out_refi": 75
+              }
+            }
+          },
+          {
+            "minFico": 700,
+            "minLoanAmount": 150000,
+            "maxLoanAmount": 350000,
+            "minDscr": 1,
+            "docTypes": [
+              "dscr"
+            ],
+            "maxLtv": {
+              "investment": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": 70
+              }
+            }
+          }
+        ]
+      },
+      "reserves": {
+        "citation": {
+          "investor": "Foundation Mortgage (FMC)",
+          "program": "FMC 15 Portfolio CES",
+          "document": "FMC 15 Portfolio Closed End Second Matrix",
+          "page": "2"
+        },
+        "rules": [
+          {
+            "months": 3,
+            "when": {
+              "purposes": [
+                "rate_term_refi"
+              ]
+            }
+          },
+          {
+            "months": 0
+          }
+        ]
+      },
+      "credit": {
+        "citation": {
+          "investor": "Foundation Mortgage (FMC)",
+          "program": "FMC 15 Portfolio CES",
+          "document": "FMC 15 Portfolio Closed End Second Matrix",
+          "page": "2"
+        },
+        "minSeasoningMonths": 48,
+        "allowedMortgageLates": [
+          "none"
+        ]
+      },
+      "geography": {
+        "citation": {
+          "investor": "Foundation Mortgage (FMC)",
+          "program": "FMC 15 Portfolio CES",
+          "document": "FMC 15 Portfolio Closed End Second Matrix",
+          "page": "2"
+        },
+        "warnings": [
+          {
+            "state": "TX",
+            "message": "Texas 50(a)(5) transactions are ineligible on this closed-end second program."
+          }
+        ]
+      },
+      "dti": {
+        "citation": {
+          "investor": "Foundation Mortgage (FMC)",
+          "program": "FMC 15 Portfolio CES",
+          "document": "FMC 15 Portfolio Closed End Second Matrix",
+          "page": "2"
+        },
+        "maxDti": 50
+      },
+      "dscr": {
+        "citation": {
+          "investor": "Foundation Mortgage (FMC)",
+          "program": "FMC 15 Portfolio CES",
+          "document": "FMC 15 Portfolio Closed End Second Matrix",
+          "page": "2"
+        },
+        "minDscr": 1
+      },
+      "propertyOverlays": [
+        {
+          "propertyType": "condo_warrantable",
+          "maxLtv": 80,
+          "citation": {
+            "investor": "Foundation Mortgage (FMC)",
+            "program": "FMC 15 Portfolio CES",
+            "document": "FMC 15 Portfolio Closed End Second Matrix",
+            "page": "1"
+          }
+        },
+        {
+          "propertyType": "three_four_unit",
+          "maxLtv": 75,
+          "citation": {
+            "investor": "Foundation Mortgage (FMC)",
+            "program": "FMC 15 Portfolio CES",
+            "document": "FMC 15 Portfolio Closed End Second Matrix",
+            "page": "1"
+          }
+        }
+      ],
+      "docTypeOverlays": [
+        {
+          "docType": "bank_statement",
+          "maxLtv": 85,
+          "citation": {
+            "investor": "Foundation Mortgage (FMC)",
+            "program": "FMC 15 Portfolio CES",
+            "document": "FMC 15 Portfolio Closed End Second Matrix",
+            "page": "1"
+          }
+        },
+        {
+          "docType": "pnl",
+          "maxLtv": 70,
+          "occupancies": [
+            "primary"
+          ],
+          "citation": {
+            "investor": "Foundation Mortgage (FMC)",
+            "program": "FMC 15 Portfolio CES",
+            "document": "FMC 15 Portfolio Closed End Second Matrix",
+            "page": "1"
+          }
+        },
+        {
+          "docType": "wvoe",
+          "maxLtv": 70,
+          "citation": {
+            "investor": "Foundation Mortgage (FMC)",
+            "program": "FMC 15 Portfolio CES",
+            "document": "FMC 15 Portfolio Closed End Second Matrix",
+            "page": "1"
+          }
+        }
+      ],
+      "flags": {
+        "citation": {
+          "investor": "Foundation Mortgage (FMC)",
+          "program": "FMC 15 Portfolio CES",
+          "document": "FMC 15 Portfolio Closed End Second Matrix",
+          "page": "2"
+        },
+        "shortTermRentalEligible": false
+      }
+    },
+    {
+      "id": "fmc-16-nonqm-full-doc",
+      "investor": "Foundation Mortgage (FMC)",
+      "name": "FMC 16 NonQM Full Doc",
+      "category": "income",
+      "lienPosition": 1,
+      "source": {
+        "document": "FMC 16 NonQM Matrix",
+        "effective": "2026-04-14"
+      },
+      "occupancies": [
+        "primary",
+        "second_home",
+        "investment"
+      ],
+      "purposes": [
+        "purchase",
+        "rate_term_refi",
+        "cash_out_refi"
+      ],
+      "docTypes": [
+        "full_doc",
+        "bank_statement",
+        "form_1099"
+      ],
+      "propertyTypes": [
+        "sfr",
+        "condo_warrantable",
+        "condo_nonwarrantable",
+        "condotel",
+        "two_unit",
+        "three_four_unit"
+      ],
+      "minFico": 620,
+      "minLoanAmount": 100000,
+      "maxLoanAmount": 4000000,
+      "ltvGrid": {
+        "citation": {
+          "investor": "Foundation Mortgage (FMC)",
+          "program": "FMC 16 NonQM Full Doc",
+          "document": "FMC 16 NonQM Matrix",
+          "page": "1"
+        },
+        "rows": [
+          {
+            "minFico": 720,
+            "maxLoanAmount": 1000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 90,
+                "rate_term_refi": 90,
+                "cash_out_refi": 80
+              },
+              "second_home": {
+                "purchase": 90,
+                "rate_term_refi": 90,
+                "cash_out_refi": 80
+              },
+              "investment": {
+                "purchase": 85,
+                "rate_term_refi": 85,
+                "cash_out_refi": 80
+              }
+            }
+          },
+          {
+            "minFico": 700,
+            "maxLoanAmount": 1000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 90,
+                "rate_term_refi": 90,
+                "cash_out_refi": 80
+              },
+              "second_home": {
+                "purchase": 90,
+                "rate_term_refi": 90,
+                "cash_out_refi": 80
+              },
+              "investment": {
+                "purchase": 85,
+                "rate_term_refi": 85,
+                "cash_out_refi": 80
+              }
+            }
+          },
+          {
+            "minFico": 680,
+            "maxLoanAmount": 1000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 90,
+                "rate_term_refi": 90,
+                "cash_out_refi": 80
+              },
+              "second_home": {
+                "purchase": 90,
+                "rate_term_refi": 90,
+                "cash_out_refi": 80
+              },
+              "investment": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              }
+            }
+          },
+          {
+            "minFico": 660,
+            "maxLoanAmount": 1000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              },
+              "second_home": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              },
+              "investment": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              }
+            }
+          },
+          {
+            "minFico": 640,
+            "maxLoanAmount": 1000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 70
+              },
+              "second_home": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 70
+              },
+              "investment": {
+                "purchase": 75,
+                "rate_term_refi": 75,
+                "cash_out_refi": 70
+              }
+            }
+          },
+          {
+            "minFico": 620,
+            "maxLoanAmount": 1000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 70
+              },
+              "second_home": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 70
+              },
+              "investment": {
+                "purchase": 75,
+                "rate_term_refi": 75,
+                "cash_out_refi": 70
+              }
+            }
+          },
+          {
+            "minFico": 720,
+            "maxLoanAmount": 1500000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 90,
+                "rate_term_refi": 90,
+                "cash_out_refi": 80
+              },
+              "second_home": {
+                "purchase": 90,
+                "rate_term_refi": 90,
+                "cash_out_refi": 80
+              },
+              "investment": {
+                "purchase": 85,
+                "rate_term_refi": 85,
+                "cash_out_refi": 80
+              }
+            }
+          },
+          {
+            "minFico": 720,
+            "maxLoanAmount": 4000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": 50
+              },
+              "second_home": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": 50
+              },
+              "investment": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": 50
+              }
+            }
+          }
+        ]
+      },
+      "reserves": {
+        "citation": {
+          "investor": "Foundation Mortgage (FMC)",
+          "program": "FMC 16 NonQM Full Doc",
+          "document": "FMC 16 NonQM Matrix",
+          "page": "1"
+        },
+        "rules": [
+          {
+            "months": 6,
+            "when": {
+              "maxLoanAmount": 1000000
+            }
+          },
+          {
+            "months": 9,
+            "when": {
+              "maxLoanAmount": 1500000
+            }
+          },
+          {
+            "months": 12
+          }
+        ]
+      },
+      "credit": {
+        "citation": {
+          "investor": "Foundation Mortgage (FMC)",
+          "program": "FMC 16 NonQM Full Doc",
+          "document": "FMC 16 NonQM Matrix",
+          "page": "1"
+        },
+        "minSeasoningMonths": 36,
+        "allowedMortgageLates": [
+          "none",
+          "1x30x12"
+        ]
+      },
+      "geography": {
+        "citation": {
+          "investor": "Foundation Mortgage (FMC)",
+          "program": "FMC 16 NonQM Full Doc",
+          "document": "FMC 16 NonQM Matrix",
+          "page": "1"
+        }
+      },
+      "dti": {
+        "citation": {
+          "investor": "Foundation Mortgage (FMC)",
+          "program": "FMC 16 NonQM Full Doc",
+          "document": "FMC 16 NonQM Matrix",
+          "page": "1"
+        },
+        "maxDti": 50
+      },
+      "occupancyOverlays": [
+        {
+          "occupancy": "second_home",
+          "maxUnits": 1,
+          "citation": {
+            "investor": "Foundation Mortgage (FMC)",
+            "program": "FMC 16 NonQM Full Doc",
+            "document": "FMC 16 NonQM Matrix",
+            "page": "1"
+          }
+        }
+      ],
+      "propertyOverlays": [
+        {
+          "propertyType": "condo_warrantable",
+          "maxLtv": 90,
+          "citation": {
+            "investor": "Foundation Mortgage (FMC)",
+            "program": "FMC 16 NonQM Full Doc",
+            "document": "FMC 16 NonQM Matrix",
+            "page": "1"
+          }
+        },
+        {
+          "propertyType": "condo_nonwarrantable",
+          "maxLtv": 85,
+          "citation": {
+            "investor": "Foundation Mortgage (FMC)",
+            "program": "FMC 16 NonQM Full Doc",
+            "document": "FMC 16 NonQM Matrix",
+            "page": "1"
+          }
+        },
+        {
+          "propertyType": "two_unit",
+          "maxLtv": 85,
+          "citation": {
+            "investor": "Foundation Mortgage (FMC)",
+            "program": "FMC 16 NonQM Full Doc",
+            "document": "FMC 16 NonQM Matrix",
+            "page": "1"
+          }
+        },
+        {
+          "propertyType": "three_four_unit",
+          "maxLtv": 85,
+          "citation": {
+            "investor": "Foundation Mortgage (FMC)",
+            "program": "FMC 16 NonQM Full Doc",
+            "document": "FMC 16 NonQM Matrix",
+            "page": "1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fmc-16-nonqm-dscr",
+      "investor": "Foundation Mortgage (FMC)",
+      "name": "FMC 16 NonQM DSCR",
+      "category": "dscr",
+      "lienPosition": 1,
+      "source": {
+        "document": "FMC 16 NonQM Matrix",
+        "effective": "2026-04-14"
+      },
+      "occupancies": [
+        "investment"
+      ],
+      "purposes": [
+        "purchase",
+        "rate_term_refi",
+        "cash_out_refi"
+      ],
+      "docTypes": [
+        "dscr"
+      ],
+      "propertyTypes": [
+        "sfr",
+        "condo_warrantable",
+        "condo_nonwarrantable",
+        "condotel",
+        "two_unit",
+        "three_four_unit"
+      ],
+      "minFico": 620,
+      "minLoanAmount": 100000,
+      "maxLoanAmount": 4000000,
+      "ltvGrid": {
+        "citation": {
+          "investor": "Foundation Mortgage (FMC)",
+          "program": "FMC 16 NonQM DSCR",
+          "document": "FMC 16 NonQM Matrix",
+          "page": "1"
+        },
+        "rows": [
+          {
+            "minFico": 720,
+            "maxLoanAmount": 1000000,
+            "minDscr": 1,
+            "maxLtv": {
+              "investment": {
+                "purchase": 85,
+                "rate_term_refi": 85,
+                "cash_out_refi": 80
+              }
+            }
+          },
+          {
+            "minFico": 680,
+            "maxLoanAmount": 1000000,
+            "minDscr": 0.75,
+            "maxDscr": 0.999,
+            "maxLtv": {
+              "investment": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 70
+              }
+            }
+          },
+          {
+            "minFico": 700,
+            "maxLoanAmount": 3000000,
+            "minDscr": 0,
+            "maxDscr": 0.749,
+            "maxLtv": {
+              "investment": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 70
+              }
+            }
+          }
+        ]
+      },
+      "reserves": {
+        "citation": {
+          "investor": "Foundation Mortgage (FMC)",
+          "program": "FMC 16 NonQM DSCR",
+          "document": "FMC 16 NonQM Matrix",
+          "page": "1"
+        },
+        "rules": [
+          {
+            "months": 6,
+            "when": {
+              "maxLoanAmount": 1000000
+            }
+          },
+          {
+            "months": 9,
+            "when": {
+              "maxLoanAmount": 1500000
+            }
+          },
+          {
+            "months": 12
+          }
+        ]
+      },
+      "credit": {
+        "citation": {
+          "investor": "Foundation Mortgage (FMC)",
+          "program": "FMC 16 NonQM DSCR",
+          "document": "FMC 16 NonQM Matrix",
+          "page": "1"
+        },
+        "minSeasoningMonths": 36,
+        "allowedMortgageLates": [
+          "none"
+        ]
+      },
+      "geography": {
+        "citation": {
+          "investor": "Foundation Mortgage (FMC)",
+          "program": "FMC 16 NonQM DSCR",
+          "document": "FMC 16 NonQM Matrix",
+          "page": "1"
+        }
+      },
+      "dscr": {
+        "citation": {
+          "investor": "Foundation Mortgage (FMC)",
+          "program": "FMC 16 NonQM DSCR",
+          "document": "FMC 16 NonQM Matrix",
+          "page": "1"
+        },
+        "minDscr": 0,
+        "firstTimeInvestorMinDscr": 1
+      },
+      "flags": {
+        "citation": {
+          "investor": "Foundation Mortgage (FMC)",
+          "program": "FMC 16 NonQM DSCR",
+          "document": "FMC 16 NonQM Matrix",
+          "page": "1"
+        },
+        "firstTimeInvestorEligible": true,
+        "firstTimeInvestorMinFico": 660,
+        "shortTermRentalEligible": true,
+        "shortTermRentalMaxLtv": 80
+      }
+    },
+    {
+      "id": "mcan-prime",
+      "investor": "NQM Funding MCAN (FMC 4 label — confirm)",
+      "name": "Prime",
+      "category": "income",
+      "lienPosition": 1,
+      "source": {
+        "document": "FMC 4 Program Matrices (attributed to NQM Funding MCAN)",
+        "effective": "2026-05-15",
+        "companion": "NQM Funding MCAN Underwriting Guidelines"
+      },
+      "occupancies": [
+        "primary",
+        "second_home",
+        "investment"
+      ],
+      "purposes": [
+        "purchase",
+        "rate_term_refi",
+        "cash_out_refi"
+      ],
+      "docTypes": [
+        "full_doc",
+        "bank_statement",
+        "form_1099"
+      ],
+      "propertyTypes": [
+        "sfr",
+        "pud",
+        "condo_warrantable",
+        "two_unit",
+        "three_four_unit",
+        "coop"
+      ],
+      "minFico": 660,
+      "minLoanAmount": 100000,
+      "maxLoanAmount": 3500000,
+      "ltvGrid": {
+        "citation": {
+          "investor": "NQM Funding MCAN (FMC 4 label — confirm)",
+          "program": "Prime",
+          "document": "FMC 4 Program Matrices",
+          "page": "4"
+        },
+        "rows": [
+          {
+            "minFico": 760,
+            "maxLoanAmount": 2000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 90,
+                "rate_term_refi": 90,
+                "cash_out_refi": 80
+              },
+              "second_home": {
+                "purchase": 85,
+                "rate_term_refi": 85,
+                "cash_out_refi": 80
+              },
+              "investment": {
+                "purchase": 85,
+                "rate_term_refi": 85,
+                "cash_out_refi": 80
+              }
+            }
+          },
+          {
+            "minFico": 760,
+            "maxLoanAmount": 2500000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              },
+              "second_home": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              },
+              "investment": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              }
+            }
+          },
+          {
+            "minFico": 760,
+            "maxLoanAmount": 3000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 70
+              },
+              "second_home": {
+                "purchase": 75,
+                "rate_term_refi": 75,
+                "cash_out_refi": 70
+              },
+              "investment": {
+                "purchase": 75,
+                "rate_term_refi": 75,
+                "cash_out_refi": 70
+              }
+            }
+          },
+          {
+            "minFico": 760,
+            "maxLoanAmount": 3500000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 75,
+                "rate_term_refi": 75,
+                "cash_out_refi": 70
+              },
+              "second_home": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": 65
+              },
+              "investment": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": 65
+              }
+            }
+          },
+          {
+            "minFico": 660,
+            "maxLoanAmount": 1000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 70
+              },
+              "second_home": {
+                "purchase": 75,
+                "rate_term_refi": 75,
+                "cash_out_refi": 70
+              },
+              "investment": {
+                "purchase": 75,
+                "rate_term_refi": 75,
+                "cash_out_refi": 70
+              }
+            }
+          },
+          {
+            "minFico": 660,
+            "maxLoanAmount": 1500000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 75,
+                "rate_term_refi": 75,
+                "cash_out_refi": 65
+              },
+              "second_home": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": 65
+              },
+              "investment": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": 65
+              }
+            }
+          },
+          {
+            "minFico": 660,
+            "maxLoanAmount": 2000000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": 65
+              },
+              "second_home": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": 60
+              },
+              "investment": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": 60
+              }
+            }
+          },
+          {
+            "minFico": 660,
+            "maxLoanAmount": 2500000,
+            "maxLtv": {
+              "primary": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": 60
+              },
+              "second_home": {
+                "purchase": 65,
+                "rate_term_refi": 65,
+                "cash_out_refi": 60
+              },
+              "investment": {
+                "purchase": 65,
+                "rate_term_refi": 65,
+                "cash_out_refi": 60
+              }
+            }
+          }
+        ]
+      },
+      "reserves": {
+        "citation": {
+          "investor": "NQM Funding MCAN (FMC 4 label — confirm)",
+          "program": "Prime",
+          "document": "FMC 4 Program Matrices",
+          "page": "5"
+        },
+        "rules": [
+          {
+            "months": 3,
+            "when": {
+              "maxLoanAmount": 500000,
+              "maxLtv": 80
+            }
+          },
+          {
+            "months": 6,
+            "when": {
+              "maxLoanAmount": 500000
+            }
+          },
+          {
+            "months": 6,
+            "when": {
+              "maxLoanAmount": 1500000
+            }
+          },
+          {
+            "months": 9,
+            "when": {
+              "maxLoanAmount": 2500000
+            }
+          },
+          {
+            "months": 12
+          }
+        ]
+      },
+      "credit": {
+        "citation": {
+          "investor": "NQM Funding MCAN (FMC 4 label — confirm)",
+          "program": "Prime",
+          "document": "FMC 4 Program Matrices",
+          "page": "5"
+        },
+        "minSeasoningMonths": 48,
+        "allowedMortgageLates": [
+          "none",
+          "1x30x12"
+        ]
+      },
+      "geography": {
+        "citation": {
+          "investor": "NQM Funding MCAN (FMC 4 label — confirm)",
+          "program": "Prime",
+          "document": "FMC 4 Program Matrices",
+          "page": "1"
+        },
+        "ineligibleStates": [
+          "PR",
+          "GU",
+          "VI",
+          "AS",
+          "MP"
+        ],
+        "ineligibleCities": [
+          {
+            "state": "MD",
+            "city": "Baltimore"
+          }
+        ],
+        "warnings": [
+          {
+            "state": "DC",
+            "message": "DC investment properties are ineligible. Confirm occupancy before relying on this result."
+          },
+          {
+            "state": "NY",
+            "message": "Orange County, NY is ineligible. Confirm county before relying on this result."
+          }
+        ]
+      },
+      "dti": {
+        "citation": {
+          "investor": "NQM Funding MCAN (FMC 4 label — confirm)",
+          "program": "Prime",
+          "document": "FMC 4 Program Matrices",
+          "page": "5"
+        },
+        "maxDti": 50
+      },
+      "occupancyOverlays": [
+        {
+          "occupancy": "second_home",
+          "maxUnits": 1,
+          "citation": {
+            "investor": "NQM Funding MCAN (FMC 4 label — confirm)",
+            "program": "Prime",
+            "document": "FMC 4 Program Matrices",
+            "page": "4"
+          }
+        }
+      ],
+      "propertyOverlays": [
+        {
+          "propertyType": "condo_warrantable",
+          "maxLtv": 85,
+          "citation": {
+            "investor": "NQM Funding MCAN (FMC 4 label — confirm)",
+            "program": "Prime",
+            "document": "FMC 4 Program Matrices",
+            "page": "5"
+          }
+        },
+        {
+          "propertyType": "two_unit",
+          "maxLtv": 85,
+          "citation": {
+            "investor": "NQM Funding MCAN (FMC 4 label — confirm)",
+            "program": "Prime",
+            "document": "FMC 4 Program Matrices",
+            "page": "5"
+          }
+        },
+        {
+          "propertyType": "three_four_unit",
+          "maxLtv": 85,
+          "citation": {
+            "investor": "NQM Funding MCAN (FMC 4 label — confirm)",
+            "program": "Prime",
+            "document": "FMC 4 Program Matrices",
+            "page": "5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mcan-investor-dscr",
+      "investor": "NQM Funding MCAN (FMC 4 label — confirm)",
+      "name": "Investor DSCR",
+      "category": "dscr",
+      "lienPosition": 1,
+      "source": {
+        "document": "FMC 4 Program Matrices (attributed to NQM Funding MCAN)",
+        "effective": "2026-05-15",
+        "companion": "NQM Funding MCAN Underwriting Guidelines"
+      },
+      "occupancies": [
+        "investment"
+      ],
+      "purposes": [
+        "purchase",
+        "rate_term_refi",
+        "cash_out_refi"
+      ],
+      "docTypes": [
+        "dscr"
+      ],
+      "propertyTypes": [
+        "sfr",
+        "pud",
+        "condo_warrantable",
+        "condo_nonwarrantable",
+        "condotel",
+        "two_unit",
+        "three_four_unit"
+      ],
+      "minFico": 660,
+      "minLoanAmount": 75000,
+      "maxLoanAmount": 3000000,
+      "ltvGrid": {
+        "citation": {
+          "investor": "NQM Funding MCAN (FMC 4 label — confirm)",
+          "program": "Investor DSCR",
+          "document": "FMC 4 Program Matrices",
+          "page": "19"
+        },
+        "rows": [
+          {
+            "minFico": 720,
+            "maxLoanAmount": 100000,
+            "minDscr": 1,
+            "maxLtv": {
+              "investment": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": 65
+              }
+            }
+          },
+          {
+            "minFico": 720,
+            "maxLoanAmount": 150000,
+            "minDscr": 1,
+            "maxLtv": {
+              "investment": {
+                "purchase": 80,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              }
+            }
+          },
+          {
+            "minFico": 720,
+            "maxLoanAmount": 1000000,
+            "minDscr": 1,
+            "maxLtv": {
+              "investment": {
+                "purchase": 85,
+                "rate_term_refi": 80,
+                "cash_out_refi": 75
+              }
+            }
+          },
+          {
+            "minFico": 720,
+            "maxLoanAmount": 1500000,
+            "minDscr": 1,
+            "maxLtv": {
+              "investment": {
+                "purchase": 85,
+                "rate_term_refi": 75,
+                "cash_out_refi": 70
+              }
+            }
+          },
+          {
+            "minFico": 720,
+            "maxLoanAmount": 2000000,
+            "minDscr": 1,
+            "maxLtv": {
+              "investment": {
+                "purchase": 75,
+                "rate_term_refi": 75,
+                "cash_out_refi": 60
+              }
+            }
+          },
+          {
+            "minFico": 720,
+            "maxLoanAmount": 3000000,
+            "minDscr": 1,
+            "maxLtv": {
+              "investment": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": 60
+              }
+            }
+          },
+          {
+            "minFico": 660,
+            "maxLoanAmount": 1000000,
+            "minDscr": 1,
+            "maxLtv": {
+              "investment": {
+                "purchase": 70,
+                "rate_term_refi": 70,
+                "cash_out_refi": 60
+              }
+            }
+          },
+          {
+            "minFico": 660,
+            "maxLoanAmount": 2000000,
+            "minDscr": 1,
+            "maxLtv": {
+              "investment": {
+                "purchase": 65,
+                "rate_term_refi": 55,
+                "cash_out_refi": 50
+              }
+            }
+          },
+          {
+            "minFico": 740,
+            "maxLoanAmount": 1000000,
+            "minDscr": 0.75,
+            "maxDscr": 0.999,
+            "maxLtv": {
+              "investment": {
+                "purchase": 75,
+                "rate_term_refi": 75,
+                "cash_out_refi": 70
+              }
+            }
+          },
+          {
+            "minFico": 740,
+            "maxLoanAmount": 2000000,
+            "minDscr": 0.75,
+            "maxDscr": 0.999,
+            "maxLtv": {
+              "investment": {
+                "purchase": 75,
+                "rate_term_refi": 75,
+                "cash_out_refi": 60
+              }
+            }
+          },
+          {
+            "minFico": 680,
+            "maxLoanAmount": 1000000,
+            "minDscr": 0.75,
+            "maxDscr": 0.999,
+            "maxLtv": {
+              "investment": {
+                "purchase": 65,
+                "rate_term_refi": 65,
+                "cash_out_refi": 60
+              }
+            }
+          }
+        ]
+      },
+      "reserves": {
+        "citation": {
+          "investor": "NQM Funding MCAN (FMC 4 label — confirm)",
+          "program": "Investor DSCR",
+          "document": "FMC 4 Program Matrices",
+          "page": "20"
+        },
+        "rules": [
+          {
+            "months": 3,
+            "when": {
+              "maxLoanAmount": 500000,
+              "maxLtv": 80
+            }
+          },
+          {
+            "months": 6,
+            "when": {
+              "maxLoanAmount": 500000
+            }
+          },
+          {
+            "months": 6,
+            "when": {
+              "maxLoanAmount": 2000000
+            }
+          },
+          {
+            "months": 12
+          }
+        ]
+      },
+      "credit": {
+        "citation": {
+          "investor": "NQM Funding MCAN (FMC 4 label — confirm)",
+          "program": "Investor DSCR",
+          "document": "FMC 4 Program Matrices",
+          "page": "20"
+        },
+        "minSeasoningMonths": 24,
+        "allowedMortgageLates": [
+          "none",
+          "1x30x12"
+        ]
+      },
+      "geography": {
+        "citation": {
+          "investor": "NQM Funding MCAN (FMC 4 label — confirm)",
+          "program": "Investor DSCR",
+          "document": "FMC 4 Program Matrices",
+          "page": "1"
+        },
+        "ineligibleStates": [
+          "DC",
+          "PR",
+          "GU",
+          "VI",
+          "AS",
+          "MP"
+        ],
+        "ineligibleCities": [
+          {
+            "state": "MD",
+            "city": "Baltimore"
+          }
+        ]
+      },
+      "dscr": {
+        "citation": {
+          "investor": "NQM Funding MCAN (FMC 4 label — confirm)",
+          "program": "Investor DSCR",
+          "document": "FMC 4 Program Matrices",
+          "page": "19"
+        },
+        "minDscr": 0.75,
+        "minDscrIfLoanBelow": {
+          "loanAmount": 125000,
+          "minDscr": 1
+        },
+        "shortTermRentalMinDscr": 1.15,
+        "firstTimeInvestorMinDscr": 1
+      },
+      "flags": {
+        "citation": {
+          "investor": "NQM Funding MCAN (FMC 4 label — confirm)",
+          "program": "Investor DSCR",
+          "document": "FMC 4 Program Matrices",
+          "page": "19"
+        },
+        "firstTimeHomebuyerEligible": false,
+        "firstTimeInvestorEligible": true,
+        "firstTimeInvestorMinFico": 700,
+        "firstTimeInvestorMinDscr": 1,
+        "shortTermRentalEligible": true,
+        "shortTermRentalMaxLtv": 75,
+        "shortTermRentalMinDscr": 1.15
+      }
+    }
+  ]
+}

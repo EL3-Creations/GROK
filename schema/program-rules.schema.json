@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schema/program-rules.schema.json",
+  "title": "Borrower scenario checker program rules",
+  "description": "SAMPLE schema for investor program rules. Swap this file's companion data/sample-program-rules.json to load a different matrix set. Not for real loan decisions.",
+  "type": "object",
+  "required": ["meta", "notes", "programs"],
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["sample", "disclaimer", "schemaVersion", "generated", "title"],
+      "properties": {
+        "sample": { "const": true },
+        "disclaimer": { "type": "string", "minLength": 1 },
+        "schemaVersion": { "type": "string" },
+        "generated": { "type": "string" },
+        "title": { "type": "string" }
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "severity", "text"],
+        "properties": {
+          "id": { "type": "string" },
+          "severity": { "enum": ["info", "warning"] },
+          "text": { "type": "string" }
+        }
+      }
+    },
+    "programs": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/program" }
+    }
+  },
+  "$defs": {
+    "citation": {
+      "type": "object",
+      "required": ["investor", "program", "document", "page"],
+      "properties": {
+        "investor": { "type": "string" },
+        "program": { "type": "string" },
+        "document": { "type": "string" },
+        "page": { "type": "string" }
+      }
+    },
+    "purposeLtv": {
+      "type": "object",
+      "required": ["purchase", "rate_term_refi", "cash_out_refi"],
+      "properties": {
+        "purchase": { "type": ["number", "null"] },
+        "rate_term_refi": { "type": ["number", "null"] },
+        "cash_out_refi": { "type": ["number", "null"] }
+      }
+    },
+    "program": {
+      "type": "object",
+      "required": [
+        "id",
+        "investor",
+        "name",
+        "category",
+        "lienPosition",
+        "source",
+        "occupancies",
+        "purposes",
+        "docTypes",
+        "propertyTypes",
+        "minFico",
+        "minLoanAmount",
+        "maxLoanAmount",
+        "ltvGrid",
+        "reserves",
+        "credit",
+        "geography"
+      ],
+      "properties": {
+        "id": { "type": "string" },
+        "investor": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "enum": ["income", "dscr", "closed_end_second"] },
+        "lienPosition": { "enum": [1, 2] },
+        "source": {
+          "type": "object",
+          "required": ["document", "effective"],
+          "properties": {
+            "document": { "type": "string" },
+            "effective": { "type": "string" },
+            "companion": { "type": "string" }
+          }
+        },
+        "occupancies": {
+          "type": "array",
+          "items": { "enum": ["primary", "second_home", "investment"] }
+        },
+        "purposes": {
+          "type": "array",
+          "items": { "enum": ["purchase", "rate_term_refi", "cash_out_refi"] }
+        },
+        "docTypes": { "type": "array", "items": { "type": "string" } },
+        "propertyTypes": { "type": "array", "items": { "type": "string" } },
+        "minFico": { "type": "number" },
+        "minLoanAmount": { "type": "number" },
+        "maxLoanAmount": { "type": "number" },
+        "minLoanAmountByPropertyType": { "type": "object" },
+        "maxLoanAmountByPropertyType": { "type": "object" },
+        "ltvGrid": {
+          "type": "object",
+          "required": ["citation", "rows"],
+          "properties": {
+            "citation": { "$ref": "#/$defs/citation" },
+            "rows": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["minFico", "maxLoanAmount", "maxLtv"],
+                "properties": {
+                  "minFico": { "type": "number" },
+                  "maxLoanAmount": { "type": "number" },
+                  "minLoanAmount": { "type": "number" },
+                  "minDscr": { "type": "number" },
+                  "maxDscr": { "type": "number" },
+                  "propertyGroup": { "enum": ["1_unit", "1_4", "2_4", "5_8"] },
+                  "docTypes": { "type": "array", "items": { "type": "string" } },
+                  "maxLtv": {
+                    "type": "object",
+                    "additionalProperties": { "$ref": "#/$defs/purposeLtv" }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "reserves": {
+          "type": "object",
+          "required": ["citation", "rules"],
+          "properties": {
+            "citation": { "$ref": "#/$defs/citation" },
+            "zeroIfLtvAtOrBelow": { "type": "number" },
+            "rules": { "type": "array", "minItems": 1 }
+          }
+        },
+        "credit": {
+          "type": "object",
+          "required": ["citation", "minSeasoningMonths", "allowedMortgageLates"]
+        },
+        "geography": {
+          "type": "object",
+          "required": ["citation"]
+        },
+        "dti": { "type": "object" },
+        "dscr": { "type": "object" },
+        "propertyOverlays": { "type": "array" },
+        "docTypeOverlays": { "type": "array" },
+        "occupancyOverlays": { "type": "array" },
+        "stateOverlays": { "type": "array" },
+        "flags": { "type": "object" },
+        "subordinateFinancingAllowed": { "type": "boolean" }
+      }
+    }
+  }
+}
