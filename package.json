@@ -1,9 +1,9 @@
 {
-  "name": "borrower-scenario-checker",
+  "name": "sixth-sense-dashboard",
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Sample non-QM / DSCR borrower scenario checker for local review. Not for real loan decisions.",
+  "description": "Sixth Sense sample dashboard for non-QM and DSCR program review. Not for real loan decisions.",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",

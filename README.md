@@ -1,6 +1,6 @@
-# Borrower scenario checker
+# Sixth Sense
 
-Local desk tool for a mortgage brokerage that brokers non-QM and investor/DSCR loans. A user enters a scenario and the app returns every modeled investor program as **Eligible** or **Not eligible**, with the failed rule, the numbers, and a citation (investor, program, source document, page).
+Local dashboard for a mortgage brokerage that brokers non-QM and investor/DSCR loans. The home screen summarizes the current sample scenario: which modeled programs fit, where they fail, and the best max LTV available. Scenario, calculators, and the program library sit inside the same workspace. A scenario run still returns every modeled investor program as **Eligible** or **Not eligible**, with the failed rule, the numbers, and a citation (investor, program, source document, page).
 
 **SAMPLE DATA — not for real loan decisions.** The rules in `data/sample-program-rules.json` are a representative subset for building and testing this checker.
 
@@ -51,7 +51,8 @@ Program rules live in `data/sample-program-rules.json` and follow `schema/progra
 ## Architecture
 
 - `src/engine/` — pure TypeScript rule engine, calculators, and unit tests
-- `src/ui/` — React form, calculators, and results
+- `src/dashboard/` — dashboard summary derived from the rules file and engine results
+- `src/ui/` — React dashboard, form, calculators, program library, and results
 - `src/ui/theme.css` — color, font, radius, and shadow tokens. Dark is the default; light overrides live in the same file.
 - `data/sample-program-rules.json` — sample rules
 - `schema/program-rules.schema.json` — JSON Schema for the rules file

@@ -157,9 +157,70 @@ button, input, select { font: inherit; }
   color: var(--accent-soft-text);
 }
 
-.stat-grid, .layout, .calc-page, .result-list {
+.stat-grid, .layout, .calc-page, .result-list, .dash-split, .program-grid {
   display: grid;
   gap: var(--space-4);
+}
+
+.dash-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.dash-hero h2 {
+  margin: 0.15rem 0 0.35rem;
+  font-size: var(--text-xl);
+  letter-spacing: -0.03em;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--text-subtle);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.dash-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.dash-split { grid-template-columns: 1.1fr 0.9fr; margin-bottom: var(--space-4); }
+.program-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.fit-list, .note-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fit-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.fit-list li:first-child { border-top: 0; padding-top: 0; }
+
+.note-list li {
+  margin-bottom: var(--space-3);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.note-list .warning { color: var(--warning); }
+
+.pill:not(.eligible):not(.not_eligible) {
+  background: var(--bg-muted);
+  color: var(--text-muted);
 }
 
 .stat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: var(--space-4); }
@@ -399,8 +460,9 @@ button {
 .pass { color: var(--pass); font-size: var(--text-sm); }
 
 @media (max-width: 1180px) {
-  .stat-grid, .calc-page, .chart-grid, .layout { grid-template-columns: 1fr 1fr; }
-  .layout { grid-template-columns: 1fr; }
+  .stat-grid, .calc-page, .chart-grid, .layout, .dash-split, .program-grid { grid-template-columns: 1fr 1fr; }
+  .layout, .dash-split { grid-template-columns: 1fr; }
+  .dash-hero { flex-direction: column; }
 }
 
 @media (max-width: 860px) {
@@ -411,7 +473,7 @@ button {
     border-right: 0;
     border-bottom: 1px solid var(--border);
   }
-  .stat-grid, .calc-page, .chart-grid, .grid { grid-template-columns: 1fr; }
+  .stat-grid, .calc-page, .chart-grid, .grid, .program-grid { grid-template-columns: 1fr; }
   .workspace { padding: var(--space-4); }
   .topbar { flex-direction: column; align-items: stretch; }
 }

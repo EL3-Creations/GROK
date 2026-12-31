@@ -189,7 +189,7 @@ export function ProgramLtvChart({
         <BarChart data={data} layout="vertical" margin={{ left: 8, right: 42 }}>
           <CartesianGrid stroke={palette.grid} horizontal={false} />
           <XAxis type="number" domain={[0, 100]} stroke={palette.muted} />
-          <YAxis type="category" dataKey="label" width={188} stroke={palette.muted} tick={{ fontSize: 11 }} />
+          <YAxis type="category" dataKey="label" width={220} stroke={palette.muted} tick={{ fontSize: 11 }} />
           <Tooltip
             contentStyle={tooltipStyle(palette)}
             formatter={(_value, _name, item) => {

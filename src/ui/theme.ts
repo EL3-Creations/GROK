@@ -1,9 +1,10 @@
 export type ThemePreference = 'light' | 'dark' | 'system';
 
-const STORAGE_KEY = 'scenario-checker-theme';
+const STORAGE_KEY = 'sixth-sense-theme';
+const LEGACY_STORAGE_KEY = 'scenario-checker-theme';
 
 export function readStoredTheme(): ThemePreference {
-  const stored = localStorage.getItem(STORAGE_KEY);
+  const stored = localStorage.getItem(STORAGE_KEY) ?? localStorage.getItem(LEGACY_STORAGE_KEY);
   if (stored === 'light' || stored === 'dark' || stored === 'system') return stored;
   return 'system';
 }

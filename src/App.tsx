@@ -15,8 +15,10 @@ import {
   FicoLtvChart,
   ProgramLtvChart,
 } from './ui/Charts';
+import { Dashboard } from './ui/Dashboard';
 import { DEFAULT_SCENARIO, PRESETS } from './ui/defaults';
 import { bestAvailableMaxLtv } from './ui/displayLimits';
+import { Programs } from './ui/Programs';
 import { Results } from './ui/Results';
 import { ScenarioForm } from './ui/ScenarioForm';
 import {
@@ -28,38 +30,47 @@ import {
 
 const rules = loadSampleRules();
 
-type PageId = 'check' | 'calculators';
+type PageId = 'dashboard' | 'scenario' | 'calculators' | 'programs';
 
-const NAV: { id: PageId | 'programs' | 'settings'; label: string; enabled: boolean }[] = [
-  { id: 'check', label: 'Scenario Check', enabled: true },
+const NAV: { id: PageId | 'settings'; label: string; enabled: boolean }[] = [
+  { id: 'dashboard', label: 'Dashboard', enabled: true },
+  { id: 'scenario', label: 'Scenario', enabled: true },
   { id: 'calculators', label: 'Calculators', enabled: true },
-  { id: 'programs', label: 'Programs / Rules', enabled: false },
+  { id: 'programs', label: 'Programs', enabled: true },
   { id: 'settings', label: 'Settings', enabled: false },
 ];
 
+const PAGE_TITLES: Record<PageId, string> = {
+  dashboard: 'Dashboard',
+  scenario: 'Scenario',
+  calculators: 'Calculators',
+  programs: 'Programs',
+};
+
 export default function App() {
-  const [page, setPage] = useState<PageId>('check');
+  const [page, setPage] = useState<PageId>('dashboard');
   const [scenario, setScenario] = useState<Scenario>(DEFAULT_SCENARIO);
-  const [evaluation, setEvaluation] = useState<EvaluationResult | null>(null);
+  const [evaluation, setEvaluation] = useState<EvaluationResult>(() =>
+    evaluateScenario(DEFAULT_SCENARIO, rules),
+  );
   const [themePreference, setThemePreference] = useState<ThemePreference>('dark');
   const [resolvedTheme, setResolvedTheme] = useState<'light' | 'dark'>('dark');
 
   const eligibleCount = useMemo(
-    () => evaluation?.results.filter((item) => item.status === 'eligible').length ?? 0,
+    () => evaluation.results.filter((item) => item.status === 'eligible').length,
     [evaluation],
   );
-  const chartData = useMemo(() => {
-    if (!evaluation) return null;
-    return {
+  const chartData = useMemo(
+    () => ({
       donut: eligibilityDonut(evaluation),
       ltvBars: programLtvBars(rules.programs, scenario),
       failures: failureReasonCounts(evaluation),
       ficoSeries: ficoLtvSeries(scenario, rules),
-    };
-  }, [evaluation, scenario]);
+    }),
+    [evaluation, scenario],
+  );
 
   const bestLtv = useMemo(() => {
-    if (!evaluation) return null;
     const eligibleIds = evaluation.results
       .filter((item) => item.status === 'eligible')
       .map((item) => item.programId);
@@ -88,8 +99,8 @@ export default function App() {
   }
 
   function runCheck(next: Scenario = scenario) {
+    setScenario(next);
     setEvaluation(evaluateScenario(next, rules));
-    setPage('check');
   }
 
   useEffect(() => {
@@ -103,16 +114,16 @@ export default function App() {
     setResolvedTheme(applyTheme(next));
   }
 
-  const pageTitle = page === 'calculators' ? 'Calculators' : 'Scenario Check';
+  const pageTitle = PAGE_TITLES[page];
 
   return (
     <div className="shell">
       <aside className="sidebar">
         <div className="logo">
           <span className="logo-mark" aria-hidden="true">
-            SC
+            6S
           </span>
-          <span>Scenario Checker</span>
+          <span>Sixth Sense</span>
         </div>
         <p className="nav-label">Workspace</p>
         <nav aria-label="Main">
@@ -123,7 +134,7 @@ export default function App() {
               className={`nav-item ${page === item.id ? 'active' : ''}`}
               disabled={!item.enabled}
               onClick={() => {
-                if (item.id === 'check' || item.id === 'calculators') setPage(item.id);
+                if (item.id !== 'settings') setPage(item.id);
               }}
             >
               <span>{item.label}</span>
@@ -136,7 +147,7 @@ export default function App() {
       <div className="workspace">
         <header className="topbar">
           <div>
-            <p className="crumb">Home · {pageTitle}</p>
+            <p className="crumb">Sixth Sense · {pageTitle}</p>
             <h1>{pageTitle}</h1>
           </div>
           <div className="topbar-actions">
@@ -156,43 +167,64 @@ export default function App() {
           </div>
         </header>
 
+        {page === 'dashboard' ? (
+          <Dashboard
+            rules={rules}
+            scenario={scenario}
+            evaluation={evaluation}
+            onPreset={(next) => runCheck(next)}
+            onOpenScenario={(programId) => {
+              setPage('scenario');
+              if (!programId) return;
+              window.setTimeout(() => {
+                document.getElementById(`program-${programId}`)?.scrollIntoView({
+                  behavior: 'smooth',
+                  block: 'center',
+                });
+              }, 50);
+            }}
+            onOpenCalculators={() => setPage('calculators')}
+            onOpenPrograms={() => setPage('programs')}
+          />
+        ) : null}
+
         {page === 'calculators' ? (
           <Calculators
             onApplyLtv={(ltv, cltv, loanAmount) => {
               setScenario((current) => ({ ...current, ltv, cltv, loanAmount }));
-              setPage('check');
+              setPage('scenario');
             }}
             onApplyDti={(dti) => {
               update('dti', dti);
-              setPage('check');
+              setPage('scenario');
             }}
             onApplyDscr={(dscr) => {
               update('dscr', dscr);
-              setPage('check');
+              setPage('scenario');
             }}
           />
-        ) : (
+        ) : null}
+
+        {page === 'programs' ? <Programs programs={rules.programs} /> : null}
+
+        {page === 'scenario' ? (
           <>
-            <section className="stat-grid" aria-label="Check summary">
+            <section className="stat-grid" aria-label="Scenario summary">
               <article className="card stat-card">
                 <p>Programs checked</p>
-                <strong>{evaluation ? rules.programs.length : '—'}</strong>
-                <span>{evaluation ? 'Sample programs in this run' : 'Run a check to populate'}</span>
+                <strong>{rules.programs.length}</strong>
+                <span>Sample programs in this run</span>
               </article>
               <article className="card stat-card">
                 <p>Eligible</p>
-                <strong>{evaluation ? eligibleCount : '—'}</strong>
-                <span className={evaluation ? 'delta pass' : ''}>
-                  {evaluation ? `${eligibleCount} programs passed` : 'Waiting for a scenario'}
-                </span>
+                <strong>{eligibleCount}</strong>
+                <span className="delta pass">{eligibleCount} programs passed</span>
               </article>
               <article className="card stat-card">
                 <p>Not eligible</p>
-                <strong>{evaluation ? rules.programs.length - eligibleCount : '—'}</strong>
-                <span className={evaluation ? 'delta fail' : ''}>
-                  {evaluation
-                    ? `${rules.programs.length - eligibleCount} programs failed`
-                    : 'Waiting for a scenario'}
+                <strong>{rules.programs.length - eligibleCount}</strong>
+                <span className="delta fail">
+                  {rules.programs.length - eligibleCount} programs failed
                 </span>
               </article>
               <article className="card stat-card">
@@ -203,10 +235,10 @@ export default function App() {
             </section>
 
             <section className="chart-grid" aria-label="Scenario charts">
-              <EligibilityDonut slices={chartData?.donut ?? null} empty={!chartData} />
+              <EligibilityDonut slices={chartData.donut} empty={false} />
               <ProgramLtvChart
-                bars={chartData?.ltvBars ?? null}
-                empty={!chartData}
+                bars={chartData.ltvBars}
+                empty={false}
                 onSelect={(programId) => {
                   document.getElementById(`program-${programId}`)?.scrollIntoView({
                     behavior: 'smooth',
@@ -214,11 +246,11 @@ export default function App() {
                   });
                 }}
               />
-              <FailureReasonChart counts={chartData?.failures ?? null} empty={!chartData} />
+              <FailureReasonChart counts={chartData.failures} empty={false} />
               <FicoLtvChart
-                points={chartData?.ficoSeries ?? null}
+                points={chartData.ficoSeries}
                 scenarioFico={scenario.fico}
-                empty={!chartData}
+                empty={false}
               />
             </section>
 
@@ -228,10 +260,7 @@ export default function App() {
                   key={preset.id}
                   type="button"
                   className="chip"
-                  onClick={() => {
-                    setScenario(preset.scenario);
-                    runCheck(preset.scenario);
-                  }}
+                  onClick={() => runCheck(preset.scenario)}
                 >
                   {preset.label}
                 </button>
@@ -243,7 +272,7 @@ export default function App() {
               <Results evaluation={evaluation} notes={rules.notes} programs={rules.programs} />
             </div>
           </>
-        )}
+        ) : null}
       </div>
     </div>
   );
